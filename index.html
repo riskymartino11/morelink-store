@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -17,19 +18,20 @@
             display: ['Space Grotesk', 'sans-serif'],
           },
           colors: {
-            paper: '#F8FAFC',
-            ink: '#0F172A',
-            mint: '#0D9488',
-            cobalt: '#2563EB',
+            slatebase: '#0F172A',
+            surface: '#1E293B',
+            surfacehigh: '#263449',
+            borderline: '#334155',
+            mint: '#10B981',
+            cobalt: '#38BDF8',
             sunny: '#F59E0B',
             coral: '#F43F5E',
           },
           boxShadow: {
-            'neo-sm': '3px 3px 0px 0px #0F172A',
-            'neo-md': '5px 5px 0px 0px #0F172A',
-            'neo-teal': '5px 5px 0px 0px #0D9488',
-            'neo-cobalt': '5px 5px 0px 0px #2563EB',
-            'neo-amber': '5px 5px 0px 0px #F59E0B',
+            'neo-sm': '3px 3px 0px 0px #020617',
+            'neo-md': '5px 5px 0px 0px #020617',
+            'neo-amber': '4px 4px 0px 0px #F59E0B',
+            'neo-emerald': '4px 4px 0px 0px #10B981',
           },
         },
       },
@@ -37,62 +39,63 @@
   </script>
   <style>
     body {
-      background-color: #F8FAFC;
+      background-color: #0F172A;
       background-image:
-        radial-gradient(circle at 8% 6%, rgba(13, 148, 136, 0.09) 0%, transparent 32%),
-        radial-gradient(circle at 92% 10%, rgba(37, 99, 235, 0.09) 0%, transparent 34%),
-        radial-gradient(circle at 75% 88%, rgba(245, 158, 11, 0.09) 0%, transparent 36%),
-        url("data:image/svg+xml,%3Csvg width='56' height='98' viewBox='0 0 56 98' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%230F172A' stroke-opacity='0.035' stroke-width='1'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      color: #0F172A;
+        radial-gradient(circle at 10% 8%, rgba(245, 158, 11, 0.08) 0%, transparent 34%),
+        radial-gradient(circle at 90% 12%, rgba(16, 185, 129, 0.08) 0%, transparent 36%),
+        radial-gradient(circle at 75% 88%, rgba(56, 189, 248, 0.06) 0%, transparent 36%),
+        url("data:image/svg+xml,%3Csvg width='56' height='98' viewBox='0 0 56 98' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%2394A3B8' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M28 66L0 50L0 16L28 0L56 16L56 50L28 66L28 100'/%3E%3Cpath d='M28 0L28 34L0 50L0 84L28 100L56 84L56 50L28 34'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      color: #F8FAFC;
       overflow-x: hidden;
     }
 
     .bento-card {
-      background: #FFFFFF;
-      border: 2px solid #0F172A;
-      box-shadow: 4px 4px 0px 0px #0F172A;
+      background: #1E293B;
+      border: 1.5px solid #334155;
+      box-shadow: 0 10px 25px -8px rgba(2, 6, 23, 0.65);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .bento-card-hover:hover {
-      transform: translate(-2px, -3px);
-      box-shadow: 7px 7px 0px 0px #0D9488;
-      border-color: #0D9488;
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -10px rgba(245, 158, 11, 0.22);
+      border-color: #F59E0B;
     }
 
     .option-card {
-      background: #FFFFFF;
-      border: 2px solid #E2E8F0;
+      background: #162032;
+      border: 1.5px solid #334155;
       transition: all 0.18s ease;
     }
 
     .option-card:hover {
-      border-color: #0F172A;
+      border-color: #64748B;
+      background: #1E293B;
       transform: translateY(-2px);
     }
 
     .option-card-selected {
-      background: linear-gradient(145deg, #F0FDFA 0%, #EFF6FF 100%);
-      border: 2px solid #0F172A;
-      box-shadow: 4px 4px 0px 0px #0D9488;
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.16) 0%, rgba(16, 185, 129, 0.12) 100%);
+      border: 1.5px solid #F59E0B;
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35), 0 8px 20px -6px rgba(245, 158, 11, 0.25);
     }
 
     .btn-neo-primary {
-      background: linear-gradient(135deg, #0D9488 0%, #2563EB 100%);
-      color: #FFFFFF;
-      border: 2px solid #0F172A;
-      box-shadow: 4px 4px 0px 0px #0F172A;
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #0F172A;
+      border: 1.5px solid #FBBF24;
+      box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.45);
       transition: all 0.18s ease;
     }
 
     .btn-neo-primary:hover:not(:disabled) {
-      transform: translate(-1px, -2px);
-      box-shadow: 6px 6px 0px 0px #0F172A;
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+      box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.55);
     }
 
     .btn-neo-primary:active:not(:disabled) {
-      transform: translate(2px, 2px);
-      box-shadow: 1px 1px 0px 0px #0F172A;
+      transform: translateY(0px);
     }
 
     .hex-badge {
@@ -108,53 +111,53 @@
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-amber-300 selection:text-ink">
+<body class="min-h-screen antialiased selection:bg-amber-400 selection:text-slate-950">
 
   <!-- Floating Toast Container -->
   <div id="toast-container" class="fixed top-24 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ========================================================= -->
-  <!-- FLOATING PILL GLASSMORPHIC LIGHT NAVBAR                   -->
+  <!-- FLOATING PILL MIDNIGHT SLATE NAVBAR                       -->
   <!-- ========================================================= -->
   <header class="sticky top-3 z-40 px-3 sm:px-6">
-    <div class="max-w-7xl mx-auto rounded-full bg-white/90 backdrop-blur-xl border-2 border-ink shadow-neo-sm px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto rounded-full bg-slate-900/90 backdrop-blur-xl border border-slate-700/90 shadow-lg shadow-slate-950/60 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <!-- Morelink Store Brand Logo -->
       <button type="button" onclick="navigateToCatalog()" class="flex items-center gap-2.5 sm:gap-3 text-left group shrink-0">
-        <div class="w-11 h-10 rounded-2xl bg-amber-50 border-2 border-ink flex items-center justify-center p-1 shadow-[2px_2px_0px_#0F172A] group-hover:bg-teal-50 transition">
+        <div class="w-11 h-10 rounded-2xl bg-slate-950 border border-slate-700 flex items-center justify-center p-1 shadow-inner group-hover:border-amber-400/70 transition">
           <svg class="w-full h-full group-hover:scale-105 transition-transform" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Morelink Logo">
             <!-- Top-left large hexagon -->
-            <polygon points="34,26 55,38 55,62 34,74 13,62 13,38" fill="#0F172A"/>
+            <polygon points="34,26 55,38 55,62 34,74 13,62 13,38" fill="#F8FAFC"/>
             <!-- Top-left small hexagon -->
-            <polygon points="24,78 35,84.5 35,97.5 24,104 13,97.5 13,84.5" fill="#0D9488"/>
+            <polygon points="24,78 35,84.5 35,97.5 24,104 13,97.5 13,84.5" fill="#10B981"/>
             <!-- Top-right 4 clustered hexagons -->
-            <polygon points="184,18 198,26 198,42 184,50 170,42 170,26" fill="#0F172A"/>
-            <polygon points="168,46 182,54 182,70 168,78 154,70 154,54" fill="#2563EB"/>
-            <polygon points="200,46 214,54 214,70 200,78 186,70 186,54" fill="#0F172A"/>
+            <polygon points="184,18 198,26 198,42 184,50 170,42 170,26" fill="#F8FAFC"/>
+            <polygon points="168,46 182,54 182,70 168,78 154,70 154,54" fill="#38BDF8"/>
+            <polygon points="200,46 214,54 214,70 200,78 186,70 186,54" fill="#F8FAFC"/>
             <polygon points="184,74 198,82 198,98 184,106 170,98 170,82" fill="#F59E0B"/>
             <!-- Central large hexagon with bottom notch -->
-            <path d="M110 34 L174 71 L174 145 L131 170 L131 151 L110 139 L89 151 L89 170 L46 145 L46 71 Z" fill="#0F172A"/>
+            <path d="M110 34 L174 71 L174 145 L131 170 L131 151 L110 139 L89 151 L89 170 L46 145 L46 71 Z" fill="#F8FAFC"/>
             <!-- Bottom nested hexagon inside notch -->
-            <polygon points="110,147 125,155.5 125,172.5 110,181 95,172.5 95,155.5" fill="#0D9488"/>
+            <polygon points="110,147 125,155.5 125,172.5 110,181 95,172.5 95,155.5" fill="#10B981"/>
             <!-- Vertical "more" + dot -->
-            <text x="68" y="96" fill="#F8FAFC" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" transform="rotate(90 68 96)" letter-spacing="0.8">more</text>
-            <circle cx="65" cy="127" r="3.5" fill="#FBBF24"/>
+            <text x="68" y="96" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800" transform="rotate(90 68 96)" letter-spacing="0.8">more</text>
+            <circle cx="65" cy="127" r="3.5" fill="#D97706"/>
             <!-- Bold "link" -->
-            <text x="74" y="128" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5">link</text>
+            <text x="74" y="128" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5">link</text>
             <!-- Tagline "we born to share" -->
-            <text x="110" y="139" text-anchor="middle" fill="#CBD5E1" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="600" letter-spacing="0.4">we born to share</text>
+            <text x="110" y="139" text-anchor="middle" fill="#334155" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.4">we born to share</text>
           </svg>
         </div>
         <div>
-          <div class="font-display font-bold text-base sm:text-xl tracking-tight text-ink leading-none flex items-center gap-1">
-            <span>Morelink <span class="text-mint">Store</span></span>
+          <div class="font-display font-bold text-base sm:text-xl tracking-tight text-white leading-none flex items-center gap-1">
+            <span>Morelink <span class="text-amber-400">Store</span></span>
           </div>
-          <span class="text-[10px] sm:text-[11px] text-slate-600 font-semibold italic block mt-0.5">we born to share &bull; Instan 24/7</span>
+          <span class="text-[10px] sm:text-[11px] text-slate-400 font-semibold italic block mt-0.5">we born to share &bull; Instan 24/7</span>
         </div>
       </button>
 
       <!-- Prominent Pill Live Search Input (Desktop & Tablet) -->
       <div class="hidden md:flex flex-1 max-w-md relative">
-        <svg class="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
         </svg>
         <input
@@ -162,7 +165,7 @@
           type="text"
           oninput="handleSearchInput(this.value)"
           placeholder="Cari game favoritmu (MLBB, FF, Valorant, Genshin)..."
-          class="w-full rounded-full bg-slate-100 hover:bg-slate-200/70 focus:bg-white border-2 border-slate-200 focus:border-ink pl-10 pr-4 py-2 text-xs sm:text-sm text-ink placeholder-slate-500 font-medium outline-none transition"
+          class="w-full rounded-full bg-slate-800/90 hover:bg-slate-800 focus:bg-slate-950 border border-slate-700 focus:border-amber-400 pl-10 pr-4 py-2 text-xs sm:text-sm text-white placeholder-slate-400 font-medium outline-none transition"
         />
       </div>
 
@@ -171,19 +174,19 @@
         <button
           type="button"
           onclick="openHistoryModal()"
-          class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-slate-100 hover:bg-amber-100 border-2 border-ink text-xs font-extrabold text-ink transition shadow-[2px_2px_0px_#0F172A]"
+          class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-slate-100 transition"
         >
-          <svg class="w-4 h-4 text-cobalt" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
           </svg>
           <span>Cek Transaksi</span>
-          <span id="order-badge-count" class="hidden px-1.5 py-0.5 rounded-full bg-coral text-white text-[10px] font-extrabold">0</span>
+          <span id="order-badge-count" class="hidden px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">0</span>
         </button>
 
         <button
           type="button"
           onclick="openWhatsAppCS()"
-          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-400 hover:bg-emerald-300 border-2 border-ink text-xs font-extrabold text-ink transition shadow-[2px_2px_0px_#0F172A]"
+          class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/50 text-xs font-bold text-emerald-300 transition"
         >
           <span>💬</span>
           <span>CS WhatsApp</span>
@@ -194,7 +197,7 @@
     <!-- Mobile Search Pill -->
     <div class="md:hidden max-w-7xl mx-auto mt-2.5">
       <div class="relative">
-        <svg class="w-4 h-4 text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
         </svg>
         <input
@@ -202,14 +205,14 @@
           type="text"
           oninput="handleSearchInput(this.value)"
           placeholder="Cari game (MLBB, FF, PUBG, Genshin, Roblox)..."
-          class="w-full rounded-full bg-white border-2 border-ink shadow-neo-sm pl-10 pr-4 py-2 text-xs text-ink placeholder-slate-500 font-medium outline-none"
+          class="w-full rounded-full bg-slate-900 border border-slate-700 focus:border-amber-400 pl-10 pr-4 py-2 text-xs text-white placeholder-slate-400 font-medium outline-none"
         />
       </div>
     </div>
   </header>
 
   <!-- ========================================================= -->
-  <!-- VIEW 1: BRIGHT DAYLIGHT ARCADE HOME CATALOG               -->
+  <!-- VIEW 1: MIDNIGHT SLATE HOME CATALOG                       -->
   <!-- ========================================================= -->
   <div id="catalog-view" class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-20">
 
@@ -217,64 +220,64 @@
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-10">
 
       <!-- Left Bento (7 cols): Editorial Welcome Banner + Instant Metrics + Quick Chips -->
-      <div class="lg:col-span-7 bento-card rounded-3xl p-6 sm:p-8 relative overflow-hidden bg-gradient-to-br from-white via-teal-50/70 to-blue-50/80 flex flex-col justify-between">
+      <div class="lg:col-span-7 bento-card rounded-3xl p-6 sm:p-8 relative overflow-hidden bg-gradient-to-br from-slate-800 via-slate-800/95 to-slate-900 flex flex-col justify-between">
         <!-- Decorative Hexagons -->
-        <div class="hidden sm:block absolute -right-8 -top-8 w-44 h-44 bg-teal-400/15 hex-badge pointer-events-none"></div>
-        <div class="hidden sm:block absolute right-24 -bottom-10 w-32 h-32 bg-amber-400/20 hex-badge pointer-events-none"></div>
+        <div class="hidden sm:block absolute -right-8 -top-8 w-44 h-44 bg-amber-400/10 hex-badge pointer-events-none"></div>
+        <div class="hidden sm:block absolute right-24 -bottom-10 w-32 h-32 bg-emerald-400/10 hex-badge pointer-events-none"></div>
 
         <div class="relative z-10">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-300 border-2 border-ink text-ink text-xs font-extrabold shadow-[2px_2px_0px_#0F172A] mb-4">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-extrabold mb-4">
             <span>⚡</span>
             <span>MORELINK STORE &bull; WE BORN TO SHARE</span>
           </div>
 
-          <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-ink leading-[1.15] tracking-tight">
-            Top Up Game Favoritmu <span class="underline decoration-wavy decoration-teal-500 underline-offset-4 text-cobalt">Cepat & Cerah</span> Tanpa Ribet!
+          <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-white leading-[1.15] tracking-tight">
+            Top Up Game Favoritmu <span class="text-amber-400">Cepat & Terpercaya</span> Tanpa Ribet!
           </h1>
 
-          <p class="text-xs sm:text-sm text-slate-600 font-medium mt-3 max-w-xl leading-relaxed">
+          <p class="text-xs sm:text-sm text-slate-300 font-medium mt-3 max-w-xl leading-relaxed">
             Beli Diamond MLBB, UC PUBG, Genesis Crystal, Valorant Points, hingga Robux dengan harga sahabat. Otomatis masuk ke akun dalam hitungan detik, buka 24 jam nonstop!
           </p>
 
           <!-- Instant Delivery Metric Pills -->
           <div class="flex flex-wrap items-center gap-2.5 mt-5">
-            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border-2 border-ink text-xs font-extrabold text-ink shadow-[2px_2px_0px_#0D9488]">
-              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-slate-700 text-xs font-bold text-slate-100">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
               <span>⚡ Proses 1–3 Detik</span>
             </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border-2 border-ink text-xs font-extrabold text-ink shadow-[2px_2px_0px_#2563EB]">
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-slate-700 text-xs font-bold text-slate-100">
               <span>🛡️ 100% Legal & Resmi</span>
             </div>
-            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white border-2 border-ink text-xs font-extrabold text-ink shadow-[2px_2px_0px_#F59E0B]">
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-900/90 border border-slate-700 text-xs font-bold text-slate-100">
               <span>💳 QRIS & E-Wallet</span>
             </div>
           </div>
         </div>
 
         <!-- Quick-Select Popular Game Chips -->
-        <div class="relative z-10 mt-6 pt-5 border-t-2 border-dashed border-slate-300">
-          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Akses Cepat Game Populer:</div>
+        <div class="relative z-10 mt-6 pt-5 border-t border-slate-700/80">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2.5">Akses Cepat Game Populer:</div>
           <div id="hero-quick-chips" class="flex flex-wrap items-center gap-2"></div>
         </div>
       </div>
 
       <!-- Right Bento (5 cols): Interactive Promo & Flash Deal Card -->
-      <div class="lg:col-span-5 bento-card rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-amber-50 via-white to-rose-50/70 flex flex-col justify-between relative overflow-hidden">
+      <div class="lg:col-span-5 bento-card rounded-3xl p-6 sm:p-7 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 flex flex-col justify-between relative overflow-hidden">
         <div>
           <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-coral text-white border-2 border-ink text-[11px] font-extrabold shadow-[2px_2px_0px_#0F172A]">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[11px] font-extrabold">
               🔥 FLASH PROMO HARI INI
             </span>
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-ink text-amber-300 font-mono text-xs font-extrabold">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-950 border border-slate-700 text-amber-400 font-mono text-xs font-extrabold">
               <span>⏱</span>
               <span id="flash-deal-countdown">03:45:19</span>
             </div>
           </div>
 
-          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-ink leading-snug">
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug">
             Klaim Kode Diskon Spesial Pengguna Baru & Setia!
           </h2>
-          <p class="text-xs text-slate-600 font-medium mt-1">
+          <p class="text-xs text-slate-400 font-medium mt-1">
             Klik kartu kode di bawah untuk menyalin otomatis dan langsung pakai saat checkout.
           </p>
 
@@ -284,16 +287,16 @@
             <button
               type="button"
               onclick="copyPromoFromHero('MORELINK10')"
-              class="w-full text-left rounded-2xl bg-white hover:bg-teal-50 border-2 border-ink p-3.5 shadow-[3px_3px_0px_#0D9488] transition flex items-center justify-between gap-3 group"
+              class="w-full text-left rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-emerald-400 p-3.5 transition flex items-center justify-between gap-3 group"
             >
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono font-extrabold text-sm sm:text-base text-mint">MORELINK10</span>
-                  <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-[10px] font-extrabold">DISKON 10%</span>
+                  <span class="font-mono font-extrabold text-sm sm:text-base text-emerald-400">MORELINK10</span>
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold">DISKON 10%</span>
                 </div>
-                <p class="text-[11px] text-slate-600 font-medium mt-0.5">Potongan 10% hingga Rp15.000 untuk semua game</p>
+                <p class="text-[11px] text-slate-400 font-medium mt-0.5">Potongan 10% hingga Rp15.000 untuk semua game</p>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-ink text-white text-xs font-bold group-hover:bg-mint transition shrink-0">
+              <span class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-bold group-hover:bg-emerald-500 group-hover:text-slate-950 group-hover:border-emerald-400 transition shrink-0">
                 Salin
               </span>
             </button>
@@ -302,25 +305,25 @@
             <button
               type="button"
               onclick="copyPromoFromHero('BORN2SHARE')"
-              class="w-full text-left rounded-2xl bg-white hover:bg-amber-50 border-2 border-ink p-3.5 shadow-[3px_3px_0px_#F59E0B] transition flex items-center justify-between gap-3 group"
+              class="w-full text-left rounded-2xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 p-3.5 transition flex items-center justify-between gap-3 group"
             >
               <div>
                 <div class="flex items-center gap-2">
-                  <span class="font-mono font-extrabold text-sm sm:text-base text-amber-600">BORN2SHARE</span>
-                  <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-extrabold">HEMAT RP5.000</span>
+                  <span class="font-mono font-extrabold text-sm sm:text-base text-amber-400">BORN2SHARE</span>
+                  <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[10px] font-extrabold">HEMAT RP5.000</span>
                 </div>
-                <p class="text-[11px] text-slate-600 font-medium mt-0.5">Potongan langsung Rp5.000 (min. belanja Rp20.000)</p>
+                <p class="text-[11px] text-slate-400 font-medium mt-0.5">Potongan langsung Rp5.000 (min. belanja Rp20.000)</p>
               </div>
-              <span class="px-3 py-1.5 rounded-xl bg-ink text-white text-xs font-bold group-hover:bg-amber-500 group-hover:text-ink transition shrink-0">
+              <span class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-white text-xs font-bold group-hover:bg-amber-400 group-hover:text-slate-950 group-hover:border-amber-300 transition shrink-0">
                 Salin
               </span>
             </button>
           </div>
         </div>
 
-        <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-[11px] font-bold text-slate-600">
+        <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] font-bold text-slate-400">
           <span>✨ Tanpa syarat minimum ribet</span>
-          <span class="text-cobalt">Berlaku 24/7</span>
+          <span class="text-amber-400">Berlaku 24/7</span>
         </div>
       </div>
     </section>
@@ -329,12 +332,12 @@
     <section class="mb-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-mint">Katalog Resmi Morelink</span>
-          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink mt-0.5">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Katalog Resmi Morelink</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white mt-0.5">
             🎮 Pilih Game Favoritmu
           </h2>
         </div>
-        <p class="text-xs sm:text-sm text-slate-600 font-medium">
+        <p class="text-xs sm:text-sm text-slate-400 font-medium">
           Klik kartu game untuk melihat paket top up & promo terbaru
         </p>
       </div>
@@ -342,43 +345,43 @@
       <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2"></div>
     </section>
 
-    <!-- HEXAGONAL / BENTO GAME CATALOG GRID -->
+    <!-- GAME CATALOG GRID -->
     <section>
       <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
 
       <!-- Empty Search State -->
       <div id="empty-search-state" class="hidden bento-card rounded-3xl p-10 text-center my-6">
         <div class="text-4xl mb-3">🕹️</div>
-        <h3 class="font-extrabold text-ink text-lg">Game tidak ditemukan</h3>
-        <p class="text-xs sm:text-sm text-slate-600 mt-1">Coba kata kunci lain atau klik tombol di bawah untuk menampilkan semua game.</p>
+        <h3 class="font-extrabold text-white text-lg">Game tidak ditemukan</h3>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1">Coba kata kunci lain atau klik tombol di bawah untuk menampilkan semua game.</p>
         <button type="button" onclick="resetCatalogFilters()" class="mt-4 px-5 py-2.5 rounded-full btn-neo-primary font-extrabold text-xs">
           Tampilkan Semua Game
         </button>
       </div>
     </section>
 
-    <!-- WHY MORELINK STORE — BRIGHT VALUE PILLARS -->
+    <!-- WHY MORELINK STORE — VALUE PILLARS -->
     <section class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-5">
-      <div class="bento-card rounded-3xl p-6 bg-gradient-to-br from-white to-teal-50/70">
-        <div class="w-12 h-12 rounded-2xl bg-teal-400 border-2 border-ink text-ink flex items-center justify-center text-xl font-bold shadow-[3px_3px_0px_#0F172A] mb-4">⚡</div>
-        <h3 class="font-display font-extrabold text-base text-ink">Pengiriman Kilat 1–3 Detik</h3>
-        <p class="text-xs text-slate-600 font-medium mt-1.5 leading-relaxed">Sistem terintegrasi otomatis langsung ke server game. Diamond & voucher mendarat detik itu juga.</p>
+      <div class="bento-card rounded-3xl p-6 bg-gradient-to-br from-slate-800 to-slate-900">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 flex items-center justify-center text-xl font-bold mb-4">⚡</div>
+        <h3 class="font-display font-extrabold text-base text-white">Pengiriman Kilat 1–3 Detik</h3>
+        <p class="text-xs text-slate-400 font-medium mt-1.5 leading-relaxed">Sistem terintegrasi otomatis langsung ke server game. Diamond & voucher mendarat detik itu juga.</p>
       </div>
-      <div class="bento-card rounded-3xl p-6 bg-gradient-to-br from-white to-blue-50/70">
-        <div class="w-12 h-12 rounded-2xl bg-blue-500 border-2 border-ink text-white flex items-center justify-center text-xl font-bold shadow-[3px_3px_0px_#0F172A] mb-4">🛡️</div>
-        <h3 class="font-display font-extrabold text-base text-ink">100% Legal & Tanpa Login</h3>
-        <p class="text-xs text-slate-600 font-medium mt-1.5 leading-relaxed">Cukup masukkan User ID / UID game kamu. Akun aman 100%, anti-banned, dan tidak pernah meminta password.</p>
+      <div class="bento-card rounded-3xl p-6 bg-gradient-to-br from-slate-800 to-slate-900">
+        <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-400/50 text-sky-300 flex items-center justify-center text-xl font-bold mb-4">🛡️</div>
+        <h3 class="font-display font-extrabold text-base text-white">100% Legal & Tanpa Login</h3>
+        <p class="text-xs text-slate-400 font-medium mt-1.5 leading-relaxed">Cukup masukkan User ID / UID game kamu. Akun aman 100%, anti-banned, dan tidak pernah meminta password.</p>
       </div>
-      <div class="bento-card rounded-3xl p-6 bg-gradient-to-br from-white to-amber-50/70">
-        <div class="w-12 h-12 rounded-2xl bg-amber-400 border-2 border-ink text-ink flex items-center justify-center text-xl font-bold shadow-[3px_3px_0px_#0F172A] mb-4">🤝</div>
-        <h3 class="font-display font-extrabold text-base text-ink">We Born To Share</h3>
-        <p class="text-xs text-slate-600 font-medium mt-1.5 leading-relaxed">Harga transparan bersahabat dengan kode promo rutin serta dukungan QRIS, E-Wallet, VA Bank, & Minimarket.</p>
+      <div class="bento-card rounded-3xl p-6 bg-gradient-to-br from-slate-800 to-slate-900">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/50 text-amber-300 flex items-center justify-center text-xl font-bold mb-4">🤝</div>
+        <h3 class="font-display font-extrabold text-base text-white">We Born To Share</h3>
+        <p class="text-xs text-slate-400 font-medium mt-1.5 leading-relaxed">Harga transparan bersahabat dengan kode promo rutin serta dukungan QRIS, E-Wallet, VA Bank, & Minimarket.</p>
       </div>
     </section>
   </div>
 
   <!-- ========================================================= -->
-  <!-- VIEW 2: DEDICATED BRIGHT STEP-BY-STEP CHECKOUT VIEW       -->
+  <!-- VIEW 2: DEDICATED STEP-BY-STEP CHECKOUT VIEW              -->
   <!-- ========================================================= -->
   <div id="checkout-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-24">
 
@@ -387,7 +390,7 @@
       <button
         type="button"
         onclick="navigateToCatalog()"
-        class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-extrabold text-ink hover:text-mint transition w-fit bg-white px-4 py-2 rounded-full border-2 border-ink shadow-[3px_3px_0px_#0F172A]"
+        class="inline-flex items-center gap-2.5 text-xs sm:text-sm font-bold text-slate-100 hover:text-amber-400 transition w-fit bg-slate-800 px-4 py-2 rounded-full border border-slate-700"
       >
         <span>←</span>
         <span>Kembali ke Katalog Game</span>
@@ -410,16 +413,16 @@
         <section id="checkout-step-1" class="bento-card rounded-3xl p-5 sm:p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 bg-teal-400 text-ink font-display font-extrabold flex items-center justify-center text-base hex-badge shrink-0">1</div>
+              <div class="w-10 h-10 bg-amber-400 text-slate-950 font-display font-extrabold flex items-center justify-center text-base hex-badge shrink-0">1</div>
               <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-ink">Masukkan Data Akun</h2>
-                <p id="step1-helper-desc" class="text-xs text-slate-600 font-medium">Lengkapi ID akun game kamu dengan benar</p>
+                <h2 class="text-base sm:text-lg font-extrabold text-white">Masukkan Data Akun</h2>
+                <p id="step1-helper-desc" class="text-xs text-slate-400 font-medium">Lengkapi ID akun game kamu dengan benar</p>
               </div>
             </div>
             <button
               type="button"
               onclick="fillDemoAccountForCurrentGame()"
-              class="text-xs font-extrabold text-ink bg-amber-300 hover:bg-amber-200 border-2 border-ink px-3.5 py-1.5 rounded-full shadow-[2px_2px_0px_#0F172A] transition"
+              class="text-xs font-extrabold text-amber-300 bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 px-3.5 py-1.5 rounded-full transition"
             >
               ⚡ Gunakan ID Demo
             </button>
@@ -429,15 +432,15 @@
           <div id="dynamic-account-fields" class="grid grid-cols-1 sm:grid-cols-12 gap-3"></div>
 
           <!-- Verified Nickname Result Card -->
-          <div id="verified-nickname-box" class="hidden mt-4 rounded-2xl bg-emerald-50 border-2 border-emerald-600 p-3.5 flex items-center justify-between gap-3 shadow-[3px_3px_0px_#059669]">
+          <div id="verified-nickname-box" class="hidden mt-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/50 p-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-emerald-500 border-2 border-ink text-white flex items-center justify-center font-extrabold text-lg">✓</div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center font-extrabold text-lg">✓</div>
               <div>
-                <div class="text-[11px] uppercase tracking-wider text-emerald-800 font-extrabold">Akun Terverifikasi</div>
-                <div id="verified-nickname-value" class="text-sm sm:text-base font-extrabold text-ink"></div>
+                <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-extrabold">Akun Terverifikasi</div>
+                <div id="verified-nickname-value" class="text-sm sm:text-base font-extrabold text-white"></div>
               </div>
             </div>
-            <span id="verified-account-meta" class="text-xs font-mono font-bold text-ink bg-white px-3 py-1 rounded-xl border-2 border-ink"></span>
+            <span id="verified-account-meta" class="text-xs font-mono font-bold text-emerald-200 bg-slate-900/90 px-3 py-1 rounded-xl border border-emerald-500/40"></span>
           </div>
         </section>
 
@@ -445,20 +448,20 @@
         <section id="checkout-step-2" class="bento-card rounded-3xl p-5 sm:p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <div class="flex items-center gap-3">
-              <div class="w-10 h-10 bg-blue-500 text-white font-display font-extrabold flex items-center justify-center text-base hex-badge shrink-0">2</div>
+              <div class="w-10 h-10 bg-emerald-400 text-slate-950 font-display font-extrabold flex items-center justify-center text-base hex-badge shrink-0">2</div>
               <div>
-                <h2 class="text-base sm:text-lg font-extrabold text-ink">Pilih Nominal Top Up</h2>
-                <p id="step2-currency-subtitle" class="text-xs text-slate-600 font-medium">Pilih jumlah item yang ingin dibeli</p>
+                <h2 class="text-base sm:text-lg font-extrabold text-white">Pilih Nominal Top Up</h2>
+                <p id="step2-currency-subtitle" class="text-xs text-slate-400 font-medium">Pilih jumlah item yang ingin dibeli</p>
               </div>
             </div>
 
             <!-- Category Tabs for Items -->
-            <div id="item-type-tabs" class="inline-flex rounded-full bg-slate-100 p-1 border-2 border-ink self-start">
+            <div id="item-type-tabs" class="inline-flex rounded-full bg-slate-900 p-1 border border-slate-700 self-start">
               <button
                 type="button"
                 id="tab-instant"
                 onclick="switchItemTab('instant')"
-                class="px-4 py-1.5 rounded-full text-xs font-extrabold transition bg-ink text-white"
+                class="px-4 py-1.5 rounded-full text-xs font-extrabold transition bg-amber-400 text-slate-950"
               >
                 Top Up Instan
               </button>
@@ -466,7 +469,7 @@
                 type="button"
                 id="tab-pass"
                 onclick="switchItemTab('pass')"
-                class="px-4 py-1.5 rounded-full text-xs font-extrabold transition text-slate-700 hover:text-ink"
+                class="px-4 py-1.5 rounded-full text-xs font-extrabold transition text-slate-300 hover:text-white"
               >
                 Membership / Pass
               </button>
@@ -479,10 +482,10 @@
         <!-- STEP 3: Payment Methods Grouped Accordion -->
         <section id="checkout-step-3" class="bento-card rounded-3xl p-5 sm:p-6">
           <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 bg-amber-400 text-ink font-display font-extrabold flex items-center justify-center text-base hex-badge shrink-0">3</div>
+            <div class="w-10 h-10 bg-sky-400 text-slate-950 font-display font-extrabold flex items-center justify-center text-base hex-badge shrink-0">3</div>
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-ink">Pilih Metode Pembayaran</h2>
-              <p class="text-xs text-slate-600 font-medium">Harga diperbarui otomatis sesuai saluran pembayaran</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-white">Pilih Metode Pembayaran</h2>
+              <p class="text-xs text-slate-400 font-medium">Harga diperbarui otomatis sesuai saluran pembayaran</p>
             </div>
           </div>
 
@@ -492,86 +495,86 @@
 
       <!-- Right Column: Step 4 Sticky Order Summary -->
       <aside class="lg:col-span-4 lg:sticky lg:top-24">
-        <section id="checkout-step-4" class="bento-card rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-white to-slate-50">
+        <section id="checkout-step-4" class="bento-card rounded-3xl p-5 sm:p-6 bg-gradient-to-b from-slate-800 to-slate-900">
           <div class="flex items-center gap-3 mb-5">
-            <div class="w-10 h-10 bg-coral text-white font-display font-extrabold flex items-center justify-center text-base hex-badge shrink-0">4</div>
+            <div class="w-10 h-10 bg-rose-500 text-white font-display font-extrabold flex items-center justify-center text-base hex-badge shrink-0">4</div>
             <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-ink">Promo & Konfirmasi</h2>
-              <p class="text-xs text-slate-600 font-medium">Periksa rincian pesananmu</p>
+              <h2 class="text-base sm:text-lg font-extrabold text-white">Promo & Konfirmasi</h2>
+              <p class="text-xs text-slate-400 font-medium">Periksa rincian pesananmu</p>
             </div>
           </div>
 
           <!-- Promo Code Box -->
           <div class="mb-4">
-            <label for="promo-code-input" class="block text-xs font-extrabold text-ink mb-1.5">Kode Promo (Opsional)</label>
+            <label for="promo-code-input" class="block text-xs font-bold text-slate-200 mb-1.5">Kode Promo (Opsional)</label>
             <div class="flex gap-2">
               <input
                 id="promo-code-input"
                 type="text"
                 placeholder="MORELINK10 / BORN2SHARE"
-                class="flex-1 rounded-xl bg-slate-100 focus:bg-white border-2 border-ink px-3.5 py-2.5 text-xs sm:text-sm text-ink uppercase placeholder-slate-400 outline-none font-mono font-bold"
+                class="flex-1 rounded-xl bg-slate-900 focus:bg-slate-950 border border-slate-700 focus:border-amber-400 px-3.5 py-2.5 text-xs sm:text-sm text-white uppercase placeholder-slate-500 outline-none font-mono font-bold"
               />
               <button
                 type="button"
                 onclick="applyPromoCode()"
-                class="px-4 py-2.5 rounded-xl bg-amber-300 hover:bg-amber-200 border-2 border-ink text-xs font-extrabold text-ink shadow-[2px_2px_0px_#0F172A] transition"
+                class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-amber-400 hover:text-slate-950 border border-slate-600 text-xs font-extrabold text-white transition"
               >
                 Pakai
               </button>
             </div>
-            <p id="promo-feedback-text" class="text-[11px] text-slate-600 font-medium mt-1.5">
-              Klik cepat: <button type="button" onclick="quickApplyPromo('MORELINK10')" class="text-mint font-mono font-extrabold underline">MORELINK10</button> (10%) &bull; <button type="button" onclick="quickApplyPromo('BORN2SHARE')" class="text-cobalt font-mono font-extrabold underline">BORN2SHARE</button> (-Rp5.000)
+            <p id="promo-feedback-text" class="text-[11px] text-slate-400 font-medium mt-1.5">
+              Klik cepat: <button type="button" onclick="quickApplyPromo('MORELINK10')" class="text-emerald-400 font-mono font-extrabold underline">MORELINK10</button> (10%) &bull; <button type="button" onclick="quickApplyPromo('BORN2SHARE')" class="text-amber-400 font-mono font-extrabold underline">BORN2SHARE</button> (-Rp5.000)
             </p>
           </div>
 
           <!-- Optional WhatsApp Receipt Input -->
           <div class="mb-5">
-            <label for="whatsapp-input" class="block text-xs font-extrabold text-ink mb-1.5">No. WhatsApp (Struk Otomatis - Opsional)</label>
+            <label for="whatsapp-input" class="block text-xs font-bold text-slate-200 mb-1.5">No. WhatsApp (Struk Otomatis - Opsional)</label>
             <input
               id="whatsapp-input"
               type="tel"
               placeholder="Contoh: 081234567890"
-              class="w-full rounded-xl bg-slate-100 focus:bg-white border-2 border-slate-300 focus:border-ink px-3.5 py-2.5 text-xs sm:text-sm text-ink placeholder-slate-400 font-medium outline-none"
+              class="w-full rounded-xl bg-slate-900 focus:bg-slate-950 border border-slate-700 focus:border-amber-400 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 font-medium outline-none"
             />
           </div>
 
           <!-- Order Summary Card -->
-          <div class="rounded-2xl bg-slate-100/90 border-2 border-ink p-4 space-y-2.5 text-xs sm:text-sm mb-5">
+          <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-4 space-y-2.5 text-xs sm:text-sm mb-5">
             <div class="flex justify-between gap-2">
-              <span class="text-slate-600 font-medium">Game</span>
-              <span id="sum-game" class="font-extrabold text-ink text-right">-</span>
+              <span class="text-slate-400 font-medium">Game</span>
+              <span id="sum-game" class="font-extrabold text-white text-right">-</span>
             </div>
             <div class="flex justify-between gap-2">
-              <span class="text-slate-600 font-medium">Nickname / ID</span>
-              <span id="sum-nickname" class="font-bold text-amber-700 text-right">Belum dicek</span>
+              <span class="text-slate-400 font-medium">Nickname / ID</span>
+              <span id="sum-nickname" class="font-bold text-amber-400 text-right">Belum dicek</span>
             </div>
             <div class="flex justify-between gap-2">
-              <span class="text-slate-600 font-medium">Item</span>
-              <span id="sum-item" class="font-extrabold text-cobalt text-right">-</span>
+              <span class="text-slate-400 font-medium">Item</span>
+              <span id="sum-item" class="font-extrabold text-sky-400 text-right">-</span>
             </div>
             <div class="flex justify-between gap-2">
-              <span class="text-slate-600 font-medium">Pembayaran</span>
-              <span id="sum-payment" class="font-bold text-ink text-right">-</span>
+              <span class="text-slate-400 font-medium">Pembayaran</span>
+              <span id="sum-payment" class="font-bold text-slate-200 text-right">-</span>
             </div>
 
-            <div class="border-t-2 border-dashed border-slate-300 my-2"></div>
+            <div class="border-t border-dashed border-slate-800 my-2"></div>
 
-            <div class="flex justify-between text-slate-700 font-medium">
+            <div class="flex justify-between text-slate-300 font-medium">
               <span>Harga Item</span>
               <span id="sum-base" class="font-bold">Rp 0</span>
             </div>
-            <div class="flex justify-between text-slate-700 font-medium">
+            <div class="flex justify-between text-slate-300 font-medium">
               <span>Biaya Admin</span>
               <span id="sum-fee" class="font-bold">Rp 0</span>
             </div>
-            <div id="sum-discount-row" class="hidden flex justify-between text-emerald-700 font-extrabold">
+            <div id="sum-discount-row" class="hidden flex justify-between text-emerald-400 font-extrabold">
               <span>Diskon (<span id="sum-promo-label"></span>)</span>
               <span id="sum-discount">-Rp 0</span>
             </div>
 
-            <div class="border-t-2 border-ink pt-2.5 flex justify-between items-baseline">
-              <span class="font-extrabold text-ink">Total Bayar</span>
-              <span id="sum-total" class="text-xl sm:text-2xl font-display font-extrabold text-mint">Rp 0</span>
+            <div class="border-t border-slate-800 pt-2.5 flex justify-between items-baseline">
+              <span class="font-extrabold text-white">Total Bayar</span>
+              <span id="sum-total" class="text-xl sm:text-2xl font-display font-extrabold text-amber-400">Rp 0</span>
             </div>
           </div>
 
@@ -592,33 +595,33 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- BRIGHT EDITORIAL FOOTER                                   -->
+  <!-- MIDNIGHT SLATE FOOTER                                     -->
   <!-- ========================================================= -->
-  <footer class="border-t-2 border-ink bg-white py-8 px-4 sm:px-6 text-xs text-slate-600">
+  <footer class="border-t border-slate-800 bg-slate-950/90 py-8 px-4 sm:px-6 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-9 rounded-xl bg-amber-50 border-2 border-ink p-1 flex items-center justify-center shrink-0">
+        <div class="w-10 h-9 rounded-xl bg-slate-900 border border-slate-700 p-1 flex items-center justify-center shrink-0">
           <svg class="w-full h-full" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <polygon points="34,26 55,38 55,62 34,74 13,62 13,38" fill="#0F172A"/>
-            <polygon points="24,78 35,84.5 35,97.5 24,104 13,97.5 13,84.5" fill="#0D9488"/>
-            <polygon points="184,18 198,26 198,42 184,50 170,42 170,26" fill="#0F172A"/>
-            <polygon points="168,46 182,54 182,70 168,78 154,70 154,54" fill="#2563EB"/>
-            <polygon points="200,46 214,54 214,70 200,78 186,70 186,54" fill="#0F172A"/>
+            <polygon points="34,26 55,38 55,62 34,74 13,62 13,38" fill="#F8FAFC"/>
+            <polygon points="24,78 35,84.5 35,97.5 24,104 13,97.5 13,84.5" fill="#10B981"/>
+            <polygon points="184,18 198,26 198,42 184,50 170,42 170,26" fill="#F8FAFC"/>
+            <polygon points="168,46 182,54 182,70 168,78 154,70 154,54" fill="#38BDF8"/>
+            <polygon points="200,46 214,54 214,70 200,78 186,70 186,54" fill="#F8FAFC"/>
             <polygon points="184,74 198,82 198,98 184,106 170,98 170,82" fill="#F59E0B"/>
-            <path d="M110 34 L174 71 L174 145 L131 170 L131 151 L110 139 L89 151 L89 170 L46 145 L46 71 Z" fill="#0F172A"/>
-            <polygon points="110,147 125,155.5 125,172.5 110,181 95,172.5 95,155.5" fill="#0D9488"/>
-            <text x="74" y="128" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5">link</text>
+            <path d="M110 34 L174 71 L174 145 L131 170 L131 151 L110 139 L89 151 L89 170 L46 145 L46 71 Z" fill="#F8FAFC"/>
+            <polygon points="110,147 125,155.5 125,172.5 110,181 95,172.5 95,155.5" fill="#10B981"/>
+            <text x="74" y="128" fill="#0F172A" font-family="Plus Jakarta Sans, sans-serif" font-size="44" font-weight="800" letter-spacing="-1.5">link</text>
           </svg>
         </div>
         <div>
-          <span class="font-display font-extrabold text-ink text-sm">Morelink <span class="text-mint">Store</span></span>
-          <span class="text-slate-400 mx-1.5">&bull;</span>
-          <span class="italic font-semibold text-ink">"we born to share"</span>
+          <span class="font-display font-extrabold text-white text-sm">Morelink <span class="text-amber-400">Store</span></span>
+          <span class="text-slate-600 mx-1.5">&bull;</span>
+          <span class="italic font-semibold text-slate-300">"we born to share"</span>
           <span class="block sm:inline sm:ml-2 font-medium">© 2026 Top Up Game Instan & Termurah di Indonesia.</span>
         </div>
       </div>
-      <div class="flex items-center gap-3 font-bold text-ink">
-        <button type="button" onclick="openWhatsAppCS()" class="hover:text-mint underline">Bantuan CS 24/7</button>
+      <div class="flex items-center gap-3 font-bold text-slate-300">
+        <button type="button" onclick="openWhatsAppCS()" class="hover:text-amber-400 underline">Bantuan CS 24/7</button>
         <span>&bull;</span>
         <span>Transaksi Resmi & Aman</span>
       </div>
@@ -626,63 +629,63 @@
   </footer>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: BRIGHT PAYMENT GATEWAY & INVOICE RECEIPT MODAL   -->
+  <!-- MODAL 1: PAYMENT GATEWAY & INVOICE RECEIPT MODAL          -->
   <!-- ========================================================= -->
-  <div id="payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bento-card rounded-3xl max-w-md w-full p-6 relative max-h-[92vh] overflow-y-auto bg-white">
-      <button type="button" onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 border-2 border-ink flex items-center justify-center text-ink font-extrabold transition">
+  <div id="payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="bento-card rounded-3xl max-w-md w-full p-6 relative max-h-[92vh] overflow-y-auto bg-slate-900 border border-slate-700">
+      <button type="button" onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 hover:bg-rose-500/20 border border-slate-700 flex items-center justify-center text-slate-200 font-extrabold transition">
         ✕
       </button>
 
       <!-- Stage A: Waiting for Payment -->
       <div id="invoice-pending-stage">
         <div class="text-center mb-4">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-ink mb-2">
-            <span class="font-display font-extrabold text-xs text-ink">Morelink <span class="text-mint">Store</span></span>
-            <span class="text-[10px] text-slate-700 italic font-semibold">we born to share</span>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800 border border-slate-700 mb-2">
+            <span class="font-display font-extrabold text-xs text-white">Morelink <span class="text-amber-400">Store</span></span>
+            <span class="text-[10px] text-slate-400 italic font-semibold">we born to share</span>
           </div>
-          <span class="block w-fit mx-auto px-3 py-0.5 rounded-full bg-amber-300 border border-ink text-ink text-xs font-extrabold mb-1.5">Menunggu Pembayaran</span>
-          <h3 class="font-display text-lg font-extrabold text-ink">Selesaikan Pembayaran</h3>
-          <div class="mt-1.5 inline-flex items-center gap-2 bg-slate-100 border-2 border-ink px-3 py-1 rounded-xl">
-            <span class="text-xs text-slate-600 font-semibold">Invoice:</span>
-            <span id="inv-id-display" class="font-mono text-xs font-extrabold text-cobalt">MLK-20261215-0000</span>
-            <button type="button" onclick="copyTextValue('inv-id-display')" class="text-[11px] text-mint hover:underline font-extrabold">Salin</button>
+          <span class="block w-fit mx-auto px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/50 text-amber-300 text-xs font-extrabold mb-1.5">Menunggu Pembayaran</span>
+          <h3 class="font-display text-lg font-extrabold text-white">Selesaikan Pembayaran</h3>
+          <div class="mt-1.5 inline-flex items-center gap-2 bg-slate-950 border border-slate-700 px-3 py-1 rounded-xl">
+            <span class="text-xs text-slate-400 font-semibold">Invoice:</span>
+            <span id="inv-id-display" class="font-mono text-xs font-extrabold text-sky-400">MLK-20261215-0000</span>
+            <button type="button" onclick="copyTextValue('inv-id-display')" class="text-[11px] text-amber-400 hover:underline font-extrabold">Salin</button>
           </div>
         </div>
 
         <!-- Countdown Bar -->
-        <div class="flex items-center justify-between bg-rose-50 border-2 border-rose-500 rounded-xl px-4 py-2.5 mb-4 text-xs">
-          <span class="text-rose-800 font-bold">Batas Waktu Bayar</span>
-          <span id="inv-countdown" class="font-mono font-extrabold text-rose-600 text-sm">14:59</span>
+        <div class="flex items-center justify-between bg-rose-500/15 border border-rose-500/40 rounded-xl px-4 py-2.5 mb-4 text-xs">
+          <span class="text-rose-200 font-bold">Batas Waktu Bayar</span>
+          <span id="inv-countdown" class="font-mono font-extrabold text-rose-400 text-sm">14:59</span>
         </div>
 
         <!-- Dynamic QRIS / Virtual Account / Retail Code Box -->
-        <div id="inv-payment-instruction" class="rounded-2xl bg-slate-50 border-2 border-ink p-4 text-center mb-4"></div>
+        <div id="inv-payment-instruction" class="rounded-2xl bg-slate-950/90 border border-slate-800 p-4 text-center mb-4"></div>
 
         <!-- Compact Order Details -->
-        <div class="rounded-2xl bg-slate-100 border-2 border-slate-200 p-3.5 text-xs space-y-1.5 mb-5">
+        <div class="rounded-2xl bg-slate-800/70 border border-slate-700 p-3.5 text-xs space-y-1.5 mb-5">
           <div class="flex justify-between">
-            <span class="text-slate-600 font-medium">Game</span>
-            <span id="inv-game" class="font-extrabold text-ink"></span>
+            <span class="text-slate-400 font-medium">Game</span>
+            <span id="inv-game" class="font-extrabold text-white"></span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-600 font-medium">Akun Tujuan</span>
-            <span id="inv-account" class="font-bold text-cobalt"></span>
+            <span class="text-slate-400 font-medium">Akun Tujuan</span>
+            <span id="inv-account" class="font-bold text-sky-400"></span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-600 font-medium">Item</span>
-            <span id="inv-item" class="font-extrabold text-ink"></span>
+            <span class="text-slate-400 font-medium">Item</span>
+            <span id="inv-item" class="font-extrabold text-white"></span>
           </div>
-          <div class="border-t-2 border-dashed border-slate-300 pt-1.5 flex justify-between items-center">
-            <span class="text-ink font-extrabold">Total Pembayaran</span>
-            <span id="inv-total" class="font-display font-extrabold text-mint text-base"></span>
+          <div class="border-t border-dashed border-slate-700 pt-1.5 flex justify-between items-center">
+            <span class="text-slate-200 font-extrabold">Total Pembayaran</span>
+            <span id="inv-total" class="font-display font-extrabold text-amber-400 text-base"></span>
           </div>
         </div>
 
         <button
           type="button"
           onclick="confirmSimulatedPayment()"
-          class="w-full py-3.5 px-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 border-2 border-ink shadow-neo-sm text-ink font-extrabold text-sm transition flex items-center justify-center gap-2"
+          class="w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/50"
         >
           <span>⚡ Simulasi Bayar Berhasil</span>
         </button>
@@ -690,31 +693,31 @@
 
       <!-- Stage B: Payment Success Receipt -->
       <div id="invoice-success-stage" class="hidden text-center py-2">
-        <div class="w-16 h-16 rounded-full bg-emerald-400 border-2 border-ink text-ink flex items-center justify-center text-3xl font-extrabold mx-auto mb-3 shadow-neo-sm animate-bounce">
+        <div class="w-16 h-16 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center text-3xl font-extrabold mx-auto mb-3 animate-bounce">
           ✓
         </div>
-        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-100 border border-emerald-600 text-emerald-800 text-xs font-extrabold mb-2">Transaksi Sukses</span>
-        <h3 class="font-display text-xl font-extrabold text-ink">Top Up Berhasil Dikirim!</h3>
-        <p class="text-xs text-slate-600 font-medium mt-2 leading-relaxed">
-          <strong id="receipt-item" class="text-cobalt"></strong> telah otomatis masuk ke akun <strong id="receipt-nickname" class="text-ink"></strong> (<span id="receipt-id" class="font-mono"></span>).
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 text-xs font-extrabold mb-2">Transaksi Sukses</span>
+        <h3 class="font-display text-xl font-extrabold text-white">Top Up Berhasil Dikirim!</h3>
+        <p class="text-xs text-slate-300 font-medium mt-2 leading-relaxed">
+          <strong id="receipt-item" class="text-amber-400"></strong> telah otomatis masuk ke akun <strong id="receipt-nickname" class="text-white"></strong> (<span id="receipt-id" class="font-mono text-sky-300"></span>).
         </p>
 
-        <div class="mt-4 rounded-2xl bg-slate-50 border-2 border-ink p-3.5 text-left text-xs space-y-2">
+        <div class="mt-4 rounded-2xl bg-slate-950 border border-slate-800 p-3.5 text-left text-xs space-y-2">
           <div class="flex justify-between">
-            <span class="text-slate-600 font-medium">No. Invoice</span>
-            <span id="receipt-inv-id" class="font-mono font-extrabold text-ink"></span>
+            <span class="text-slate-400 font-medium">No. Invoice</span>
+            <span id="receipt-inv-id" class="font-mono font-extrabold text-white"></span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-600 font-medium">Game</span>
-            <span id="receipt-game" class="text-ink font-extrabold"></span>
+            <span class="text-slate-400 font-medium">Game</span>
+            <span id="receipt-game" class="text-white font-extrabold"></span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-600 font-medium">Metode Bayar</span>
-            <span id="receipt-method" class="text-ink font-bold"></span>
+            <span class="text-slate-400 font-medium">Metode Bayar</span>
+            <span id="receipt-method" class="text-slate-200 font-bold"></span>
           </div>
           <div class="flex justify-between">
-            <span class="text-slate-600 font-medium">Total Dibayar</span>
-            <span id="receipt-total" class="font-extrabold text-mint"></span>
+            <span class="text-slate-400 font-medium">Total Dibayar</span>
+            <span id="receipt-total" class="font-extrabold text-emerald-400"></span>
           </div>
         </div>
 
@@ -722,7 +725,7 @@
           <button
             type="button"
             onclick="closePaymentModal(); openHistoryModal();"
-            class="py-3 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-ink text-xs font-extrabold text-ink transition"
+            class="py-3 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold text-white transition"
           >
             Lihat Riwayat
           </button>
@@ -741,14 +744,14 @@
   <!-- ========================================================= -->
   <!-- MODAL 2: CEK TRANSAKSI / ORDER HISTORY DRAWER MODAL       -->
   <!-- ========================================================= -->
-  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
-    <div class="bento-card rounded-3xl max-w-lg w-full p-6 relative max-h-[88vh] flex flex-col bg-white">
+  <div id="history-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="bento-card rounded-3xl max-w-lg w-full p-6 relative max-h-[88vh] flex flex-col bg-slate-900 border border-slate-700">
       <div class="flex items-center justify-between mb-4">
         <div>
-          <h3 class="font-display text-lg font-extrabold text-ink">Cek Transaksi & Riwayat</h3>
-          <p class="text-xs text-slate-600 font-medium">Cari berdasarkan Nomor Invoice atau lihat pesanan terakhirmu</p>
+          <h3 class="font-display text-lg font-extrabold text-white">Cek Transaksi & Riwayat</h3>
+          <p class="text-xs text-slate-400 font-medium">Cari berdasarkan Nomor Invoice atau lihat pesanan terakhirmu</p>
         </div>
-        <button type="button" onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-rose-100 border-2 border-ink flex items-center justify-center text-ink font-extrabold transition">
+        <button type="button" onclick="closeHistoryModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-rose-500/20 border border-slate-700 flex items-center justify-center text-slate-200 font-extrabold transition">
           ✕
         </button>
       </div>
@@ -760,7 +763,7 @@
           type="text"
           oninput="renderOrderHistory(this.value)"
           placeholder="Cari Invoice ID (cth: MLK-20261215-...)"
-          class="flex-1 rounded-xl bg-slate-100 focus:bg-white border-2 border-ink px-3.5 py-2.5 text-xs sm:text-sm text-ink placeholder-slate-400 outline-none font-mono font-bold"
+          class="flex-1 rounded-xl bg-slate-950 focus:bg-slate-950 border border-slate-700 focus:border-amber-400 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none font-mono font-bold"
         />
       </div>
 
@@ -771,21 +774,350 @@
 
   <script>
     // =========================================================================
+    // 1. CATALOG DATA (8 TRENDING INDONESIAN GAMES WITH DARK-SLATE ACCENTS)
+    // =========================================================================
+    const GAMES_DATA = [
+      {
+        id: 'mlbb',
+        name: 'Mobile Legends: Bang Bang',
+        shortName: 'Mobile Legends',
+        publisher: 'Moonton',
+        categories: ['Semua Game', 'Populer', 'MOBA & Battle Royale'],
+        badge: 'TERLARIS',
+        badgeColor: 'bg-amber-400 text-slate-950',
+        cardBg: 'from-slate-800 to-slate-900',
+        accentHex: '#2563EB',
+        currencyName: 'Diamonds',
+        helperText: 'Masukkan User ID dan Zone ID (4–5 digit dalam kurung di profil MLBB).',
+        fields: [
+          { key: 'id', label: 'User ID', placeholder: 'Contoh: 123456789', type: 'text', colSpan: 'sm:col-span-7' },
+          { key: 'zone', label: 'Zone ID', placeholder: 'Contoh: 2541', type: 'text', colSpan: 'sm:col-span-5' },
+        ],
+        demoAccount: { id: '482910442', zone: '2519', nickname: 'Morelink_Mythic' },
+        instantItems: [
+          { id: 'ml-5', name: '5 Diamonds', bonus: '5 + 0 Bonus', price: 1500, tag: '' },
+          { id: 'ml-12', name: '12 Diamonds', bonus: '11 + 1 Bonus', price: 3500, tag: '' },
+          { id: 'ml-86', name: '86 Diamonds', bonus: '78 + 8 Bonus', price: 21500, tag: 'POPULER' },
+          { id: 'ml-172', name: '172 Diamonds', bonus: '156 + 16 Bonus', price: 42500, tag: '' },
+          { id: 'ml-257', name: '257 Diamonds', bonus: '234 + 23 Bonus', price: 63500, tag: 'HEMAT' },
+          { id: 'ml-706', name: '706 Diamonds', bonus: '625 + 81 Bonus', price: 169000, tag: 'BEST VALUE' },
+        ],
+        passItems: [
+          { id: 'ml-wdp', name: 'Weekly Diamond Pass', bonus: '220 Diamonds + Starlight Point', price: 27500, tag: 'WAJIB BELI' },
+          { id: 'ml-twilight', name: 'Twilight Pass', bonus: 'Skin Eksklusif & Tiket', price: 145000, tag: '' },
+        ],
+      },
+      {
+        id: 'ff',
+        name: 'Free Fire',
+        shortName: 'Free Fire',
+        publisher: 'Garena',
+        categories: ['Semua Game', 'Populer', 'MOBA & Battle Royale'],
+        badge: 'PROMO',
+        badgeColor: 'bg-orange-400 text-slate-950',
+        cardBg: 'from-slate-800 to-slate-900',
+        accentHex: '#EA580C',
+        currencyName: 'Diamonds',
+        helperText: 'Masukkan Player ID Free Fire yang tertera di pojok kiri atas lobi.',
+        fields: [
+          { key: 'id', label: 'Player ID', placeholder: 'Contoh: 2394819204', type: 'text', colSpan: 'sm:col-span-12' },
+        ],
+        demoAccount: { id: '2948105921', nickname: 'BOOYAH_Morelink' },
+        instantItems: [
+          { id: 'ff-5', name: '5 Diamonds', bonus: '', price: 1000, tag: '' },
+          { id: 'ff-50', name: '50 Diamonds', bonus: '', price: 7200, tag: '' },
+          { id: 'ff-140', name: '140 Diamonds', bonus: '', price: 19500, tag: 'POPULER' },
+          { id: 'ff-355', name: '355 Diamonds', bonus: '', price: 48000, tag: 'HEMAT' },
+          { id: 'ff-720', name: '720 Diamonds', bonus: '', price: 95000, tag: 'BEST VALUE' },
+          { id: 'ff-1450', name: '1450 Diamonds', bonus: '', price: 189000, tag: '' },
+        ],
+        passItems: [
+          { id: 'ff-mingguan', name: 'Membership Mingguan', bonus: 'Total 450 Diamonds', price: 28500, tag: 'POPULER' },
+          { id: 'ff-bulanan', name: 'Membership Bulanan', bonus: 'Total 2.600 Diamonds', price: 84000, tag: 'BEST VALUE' },
+        ],
+      },
+      {
+        id: 'pubgm',
+        name: 'PUBG Mobile (Global)',
+        shortName: 'PUBG Mobile',
+        publisher: 'Level Infinite',
+        categories: ['Semua Game', 'Populer', 'MOBA & Battle Royale'],
+        badge: 'INSTAN',
+        badgeColor: 'bg-emerald-400 text-slate-950',
+        cardBg: 'from-slate-800 to-slate-900',
+        accentHex: '#D97706',
+        currencyName: 'Unknown Cash (UC)',
+        helperText: 'Masukkan Character ID PUBG Mobile (khusus akun server Global / Indonesia).',
+        fields: [
+          { key: 'id', label: 'Character ID', placeholder: 'Contoh: 5192837465', type: 'text', colSpan: 'sm:col-span-12' },
+        ],
+        demoAccount: { id: '5184920319', nickname: 'WinnerChicken_ID' },
+        instantItems: [
+          { id: 'pubg-60', name: '60 UC', bonus: '', price: 14500, tag: '' },
+          { id: 'pubg-325', name: '325 UC', bonus: '300 + 25 Bonus', price: 72000, tag: 'POPULER' },
+          { id: 'pubg-660', name: '660 UC', bonus: '600 + 60 Bonus', price: 142000, tag: 'BEST VALUE' },
+          { id: 'pubg-1800', name: '1800 UC', bonus: '1500 + 300 Bonus', price: 355000, tag: '' },
+        ],
+        passItems: [
+          { id: 'pubg-rp', name: 'Royale Pass Upgrade Pack', bonus: '360 UC Setara RP', price: 79000, tag: 'SEASON PASS' },
+          { id: 'pubg-elite', name: 'Elite Pass Plus Pack', bonus: '960 UC Setara Elite', price: 205000, tag: '' },
+        ],
+      },
+      {
+        id: 'genshin',
+        name: 'Genshin Impact',
+        shortName: 'Genshin Impact',
+        publisher: 'HoYoverse',
+        categories: ['Semua Game', 'Populer', 'RPG & Gacha'],
+        badge: '2X BONUS',
+        badgeColor: 'bg-sky-400 text-slate-950',
+        cardBg: 'from-slate-800 to-slate-900',
+        accentHex: '#0284C7',
+        currencyName: 'Genesis Crystals',
+        helperText: 'Masukkan 9–10 digit UID dan pilih server bermain kamu.',
+        fields: [
+          { key: 'id', label: 'UID', placeholder: 'Contoh: 809123456', type: 'text', colSpan: 'sm:col-span-7' },
+          { key: 'server', label: 'Server', type: 'select', options: ['Asia', 'America', 'Europe', 'TW, HK, MO'], colSpan: 'sm:col-span-5' },
+        ],
+        demoAccount: { id: '809482910', server: 'Asia', nickname: 'Traveler_Morelink' },
+        instantItems: [
+          { id: 'gi-60', name: '60 Genesis Crystals', bonus: '+60 First Top-Up', price: 14900, tag: '' },
+          { id: 'gi-300', name: '300 + 30 Genesis Crystals', bonus: '+300 First Top-Up', price: 73000, tag: 'POPULER' },
+          { id: 'gi-980', name: '980 + 110 Genesis Crystals', bonus: '+980 First Top-Up', price: 229000, tag: '' },
+          { id: 'gi-1980', name: '1980 + 260 Genesis Crystals', bonus: '+1980 First Top-Up', price: 445000, tag: 'BEST VALUE' },
+        ],
+        passItems: [
+          { id: 'gi-welkin', name: 'Blessing of the Welkin Moon', bonus: '300 Genesis + 2700 Primogems', price: 73000, tag: 'TERLARIS' },
+          { id: 'gi-welkin2', name: '2x Blessing of Welkin Moon', bonus: '60 Hari Aktif Langsung', price: 145000, tag: 'HEMAT' },
+        ],
+      },
+      {
+        id: 'hsr',
+        name: 'Honkai: Star Rail',
+        shortName: 'Honkai: Star Rail',
+        publisher: 'HoYoverse',
+        categories: ['Semua Game', 'RPG & Gacha'],
+        badge: 'RESMI',
+        badgeColor: 'bg-indigo-400 text-slate-950',
+        cardBg: 'from-slate-800 to-slate-900',
+        accentHex: '#4F46E5',
+        currencyName: 'Oneiric Shards',
+        helperText: 'Masukkan UID Honkai: Star Rail dan pilih server yang sesuai.',
+        fields: [
+          { key: 'id', label: 'UID', placeholder: 'Contoh: 801234987', type: 'text', colSpan: 'sm:col-span-7' },
+          { key: 'server', label: 'Server', type: 'select', options: ['Asia', 'America', 'Europe', 'TW, HK, MO'], colSpan: 'sm:col-span-5' },
+        ],
+        demoAccount: { id: '802918472', server: 'Asia', nickname: 'Trailblazer_MLK' },
+        instantItems: [
+          { id: 'hsr-60', name: '60 Oneiric Shards', bonus: '+60 First Top-Up', price: 14900, tag: '' },
+          { id: 'hsr-300', name: '300 + 30 Oneiric Shards', bonus: '+300 First Top-Up', price: 73000, tag: 'POPULER' },
+          { id: 'hsr-980', name: '980 + 110 Oneiric Shards', bonus: '+980 First Top-Up', price: 229000, tag: '' },
+          { id: 'hsr-1980', name: '1980 + 260 Oneiric Shards', bonus: '+1980 First Top-Up', price: 445000, tag: 'BEST VALUE' },
+        ],
+        passItems: [
+          { id: 'hsr-supply', name: 'Express Supply Pass', bonus: '300 Shards + 2700 Stellar Jade', price: 73000, tag: 'WAJIB BELI' },
+        ],
+      },
+      {
+        id: 'valorant',
+        name: 'Valorant',
+        shortName: 'Valorant',
+        publisher: 'Riot Games',
+        categories: ['Semua Game', 'Populer', 'MOBA & Battle Royale'],
+        badge: 'INSTAN',
+        badgeColor: 'bg-rose-400 text-slate-950',
+        cardBg: 'from-slate-800 to-slate-900',
+        accentHex: '#E11D48',
+        currencyName: 'Valorant Points (VP)',
+        helperText: 'Masukkan Riot ID lengkap beserta Tagline (Contoh: Morelink#ID1).',
+        fields: [
+          { key: 'id', label: 'Riot ID & Tagline', placeholder: 'Contoh: Morelink#ID1', type: 'text', colSpan: 'sm:col-span-12' },
+        ],
+        demoAccount: { id: 'Morelink#ID1', nickname: 'Morelink#ID1 (AP)' },
+        instantItems: [
+          { id: 'val-475', name: '475 Points', bonus: '', price: 54000, tag: '' },
+          { id: 'val-1000', name: '1000 Points', bonus: '', price: 108000, tag: 'POPULER' },
+          { id: 'val-2050', name: '2050 Points', bonus: '', price: 215000, tag: 'BUNDLE SKIN' },
+          { id: 'val-3650', name: '3650 Points', bonus: '', price: 375000, tag: 'BEST VALUE' },
+        ],
+        passItems: [
+          { id: 'val-bp', name: 'Battlepass Bundle (1000 VP)', bonus: 'Cukup untuk Act Battlepass', price: 108000, tag: 'ACT PASS' },
+        ],
+      },
+      {
+        id: 'roblox',
+        name: 'Roblox Voucher',
+        shortName: 'Roblox',
+        publisher: 'Roblox Corp',
+        categories: ['Semua Game', 'Populer', 'Voucher'],
+        badge: 'VOUCHER',
+        badgeColor: 'bg-emerald-400 text-slate-950',
+        cardBg: 'from-slate-800 to-slate-900',
+        accentHex: '#059669',
+        currencyName: 'Robux Digital Code',
+        helperText: 'Masukkan Username Roblox kamu untuk pengiriman kode voucher digital.',
+        fields: [
+          { key: 'id', label: 'Username Roblox', placeholder: 'Contoh: MorelinkBuilder', type: 'text', colSpan: 'sm:col-span-12' },
+        ],
+        demoAccount: { id: 'MorelinkBuilder', nickname: 'MorelinkBuilder' },
+        instantItems: [
+          { id: 'rbx-400', name: '400 Robux Gift Card', bonus: 'Kode Resmi Global', price: 74000, tag: 'POPULER' },
+          { id: 'rbx-800', name: '800 Robux Gift Card', bonus: 'Kode Resmi Global', price: 145000, tag: 'TERLARIS' },
+          { id: 'rbx-1700', name: '1700 Robux Gift Card', bonus: 'Kode Resmi Global', price: 289000, tag: 'BEST VALUE' },
+          { id: 'rbx-4500', name: '4500 Robux Gift Card', bonus: 'Kode Resmi Global', price: 715000, tag: '' },
+        ],
+        passItems: [
+          { id: 'rbx-prem', name: 'Roblox Premium 1000', bonus: '1000 Robux + Status Premium', price: 155000, tag: 'PREMIUM' },
+        ],
+      },
+      {
+        id: 'hok',
+        name: 'Honor of Kings',
+        shortName: 'Honor of Kings',
+        publisher: 'Level Infinite',
+        categories: ['Semua Game', 'MOBA & Battle Royale'],
+        badge: 'BARU',
+        badgeColor: 'bg-amber-400 text-slate-950',
+        cardBg: 'from-slate-800 to-slate-900',
+        accentHex: '#B91C1C',
+        currencyName: 'Tokens',
+        helperText: 'Masukkan Player ID (UID) yang berada di halaman profil Honor of Kings.',
+        fields: [
+          { key: 'id', label: 'Player ID (UID)', placeholder: 'Contoh: 719283746512', type: 'text', colSpan: 'sm:col-span-12' },
+        ],
+        demoAccount: { id: '719283746512', nickname: 'HOK_Morelink' },
+        instantItems: [
+          { id: 'hok-16', name: '16 Tokens', bonus: '', price: 3200, tag: '' },
+          { id: 'hok-80', name: '80 Tokens', bonus: '+8 Bonus', price: 15500, tag: 'POPULER' },
+          { id: 'hok-240', name: '240 Tokens', bonus: '+17 Bonus', price: 46000, tag: '' },
+          { id: 'hok-800', name: '800 Tokens', bonus: '+95 Bonus', price: 149000, tag: 'BEST VALUE' },
+        ],
+        passItems: [
+          { id: 'hok-weekly', name: 'Weekly Card Plus', bonus: 'Tokens Harian & Voucher Skin', price: 44000, tag: 'HEMAT' },
+        ],
+      },
+    ];
+
+    const CATEGORIES = ['Semua Game', 'Populer', 'MOBA & Battle Royale', 'RPG & Gacha', 'Voucher'];
+
+    const PAYMENT_GROUPS = [
+      {
+        groupId: 'qris',
+        title: 'QRIS (Semua E-Wallet & Mobile Banking)',
+        badge: 'Otomatis 1 Detik',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        defaultOpen: true,
+        methods: [
+          { id: 'qris', name: 'QRIS Instan', subtitle: 'Scan via GoPay, DANA, OVO, ShopeePay, BCA, Mandiri, BRI', feeType: 'percent', feeValue: 0.007, tag: 'REKOMENDASI' },
+        ],
+      },
+      {
+        groupId: 'ewallet',
+        title: 'E-Wallet Langsung',
+        badge: 'Instan',
+        badgeClass: 'bg-sky-500/20 text-sky-300 border-sky-500/40',
+        defaultOpen: true,
+        methods: [
+          { id: 'dana', name: 'DANA', subtitle: 'Bayar langsung via aplikasi DANA', feeType: 'percent', feeValue: 0.015, tag: '' },
+          { id: 'gopay', name: 'GoPay', subtitle: 'Pembayaran instan GoPay / Gojek', feeType: 'percent', feeValue: 0.02, tag: '' },
+          { id: 'ovo', name: 'OVO', subtitle: 'Push notifikasi ke nomor OVO', feeType: 'percent', feeValue: 0.02, tag: '' },
+          { id: 'shopeepay', name: 'ShopeePay', subtitle: 'Bayar cepat lewat ShopeePay', feeType: 'percent', feeValue: 0.018, tag: '' },
+        ],
+      },
+      {
+        groupId: 'va',
+        title: 'Virtual Account Bank (Cek Otomatis)',
+        badge: '24 Jam',
+        badgeClass: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+        defaultOpen: false,
+        methods: [
+          { id: 'bca', name: 'BCA Virtual Account', subtitle: 'Verifikasi otomatis 24 jam', feeType: 'flat', feeValue: 4000, tag: '' },
+          { id: 'mandiri', name: 'Mandiri Virtual Account', subtitle: 'Livin by Mandiri & ATM', feeType: 'flat', feeValue: 3500, tag: '' },
+          { id: 'bri', name: 'BRI Virtual Account', subtitle: 'BRImo & ATM BRI', feeType: 'flat', feeValue: 3500, tag: '' },
+          { id: 'bni', name: 'BNI Virtual Account', subtitle: 'BNI Mobile Banking', feeType: 'flat', feeValue: 3500, tag: '' },
+        ],
+      },
+      {
+        groupId: 'retail',
+        title: 'Gerai Retail (Alfamart / Indomaret)',
+        badge: 'Tunai',
+        badgeClass: 'bg-slate-700 text-slate-200 border-slate-600',
+        defaultOpen: false,
+        methods: [
+          { id: 'alfamart', name: 'Alfamart / Alfamidi', subtitle: 'Bayar di kasir terdekat', feeType: 'flat', feeValue: 5000, tag: '' },
+          { id: 'indomaret', name: 'Indomaret', subtitle: 'Bayar di kasir Indomaret', feeType: 'flat', feeValue: 5000, tag: '' },
+        ],
+      },
+    ];
+
+    const PROMO_CODES = {
+      MORELINK10: { code: 'MORELINK10', type: 'percent', value: 0.1, maxDiscount: 15000, desc: 'Diskon 10% (Maks. Rp15.000)' },
+      BORN2SHARE: { code: 'BORN2SHARE', type: 'flat', value: 5000, maxDiscount: 5000, desc: 'Potongan Langsung Rp5.000' },
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const appState = {
+      activeCategory: 'Semua Game',
+      searchQuery: '',
+      selectedGameId: 'mlbb',
+      accountValues: {},
+      verifiedAccount: null,
+      activeItemTab: 'instant',
+      selectedItemId: 'ml-86',
+      selectedPaymentId: 'qris',
+      openPaymentGroups: { qris: true, ewallet: true, va: false, retail: false },
+      appliedPromo: null,
+      currentInvoice: null,
+      invoiceTimer: null,
+      flashSeconds: 3 * 3600 + 45 * 60 + 19,
+    };
+
+    const STORAGE_KEY = 'morelink_store_orders_v1';
+
+    function getSavedOrders() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveOrderToStorage(order) {
+      const existing = getSavedOrders();
+      const idx = existing.findIndex((o) => o.invoiceId === order.invoiceId);
+      if (idx >= 0) {
+        existing[idx] = order;
+      } else {
+        existing.unshift(order);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing.slice(0, 25)));
+      updateOrderBadgeCount();
+    }
+
+    function updateOrderBadgeCount() {
+      const orders = getSavedOrders();
+      const badge = document.getElementById('order-badge-count');
+      if (orders.length > 0) {
+        badge.textContent = orders.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
     // 3. FORMATTING & CUSTOM GAME ILLUSTRATED COVER ART GENERATOR
     // =========================================================================
     function formatIDR(num) {
       return 'Rp ' + Math.round(num).toLocaleString('id-ID');
     }
 
-    /**
-     * Menghasilkan ilustrasi sampul (cover art) 16:10 bertema khusus untuk tiap game
-     * menggunakan SVG vektor berlapis sehingga tajam di semua layar & bebas broken link.
-     */
     function getGameCoverArtSVG(game, heightClass = 'h-32 sm:h-36') {
       const uid = `${game.id}-${Math.random().toString(36).slice(2, 7)}`;
 
       const scenes = {
-        // 1. Mobile Legends: Bang Bang — Royal MOBA Crystal Nexus, Golden Sword & Cosmic Energy
         mlbb: `
           <defs>
             <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -805,25 +1137,18 @@
           </defs>
           <rect width="320" height="180" fill="url(#bg-${uid})"/>
           <circle cx="160" cy="90" r="82" fill="url(#glow-${uid})"/>
-          <!-- Cosmic MOBA Lane Rings -->
           <ellipse cx="160" cy="112" rx="125" ry="34" fill="none" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 6"/>
           <path d="M25 150 L110 85 L210 85 L295 150" fill="none" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="3"/>
-          <!-- Golden Wing Crest -->
           <path d="M160 44 L92 66 L112 96 L160 82 L208 96 L228 66 Z" fill="url(#gold-${uid})" stroke="#0F172A" stroke-width="2.5"/>
-          <!-- Glowing Mythic Crystal Nexus -->
           <polygon points="160,26 196,86 160,148 124,86" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.5"/>
           <polygon points="160,38 184,86 160,136 136,86" fill="#E0F2FE"/>
-          <!-- Excalibur Golden Blade -->
           <polygon points="160,18 166,118 160,132 154,118" fill="url(#gold-${uid})" stroke="#0F172A" stroke-width="1.8"/>
           <rect x="142" y="114" width="36" height="7" rx="3" fill="url(#gold-${uid})" stroke="#0F172A" stroke-width="1.8"/>
           <circle cx="160" cy="86" r="10" fill="#2563EB" stroke="#FEF08A" stroke-width="2.5"/>
-          <!-- Sparkles -->
           <circle cx="62" cy="42" r="2.5" fill="#FEF08A"/>
           <circle cx="258" cy="48" r="3" fill="#7DD3FC"/>
           <circle cx="242" cy="128" r="2.5" fill="#FDE047"/>
         `,
-
-        // 2. Free Fire — Blazing Sunset Island, Tactical Parachute Drop & Booyah Flame Crest
         ff: `
           <defs>
             <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -838,27 +1163,20 @@
             </linearGradient>
           </defs>
           <rect width="320" height="180" fill="url(#bg-${uid})"/>
-          <!-- Blazing Sun Disc -->
           <circle cx="160" cy="96" r="64" fill="#FDE047" fill-opacity="0.28"/>
           <circle cx="160" cy="96" r="44" fill="#FEF08A" fill-opacity="0.45"/>
-          <!-- Bermuda Island Silhouette -->
           <path d="M0 154 Q75 118 145 142 Q225 114 320 148 L320 180 L0 180 Z" fill="#1E1B18"/>
-          <!-- Tactical Parachute Drop -->
           <path d="M236 42 C236 24 272 24 272 42 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
           <line x1="238" y1="42" x2="254" y2="58" stroke="#FEF08A" stroke-width="1.5"/>
           <line x1="270" y1="42" x2="254" y2="58" stroke="#FEF08A" stroke-width="1.5"/>
           <circle cx="254" cy="61" r="4" fill="#0F172A"/>
-          <!-- Iconic Booyah Flame Emblem -->
           <path d="M160 28 C184 56 198 76 190 106 C183 128 160 138 140 128 C120 116 124 86 144 68 C144 84 156 86 160 28 Z" fill="url(#flame-${uid})" stroke="#0F172A" stroke-width="2.5"/>
-          <!-- Tactical Crosshair & Sparks -->
           <circle cx="74" cy="62" r="16" fill="none" stroke="#FEF08A" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 4"/>
           <line x1="74" y1="40" x2="74" y2="84" stroke="#FEF08A" stroke-opacity="0.55" stroke-width="1.5"/>
           <line x1="52" y1="62" x2="96" y2="62" stroke="#FEF08A" stroke-opacity="0.55" stroke-width="1.5"/>
           <rect x="116" y="136" width="88" height="22" rx="6" fill="#0F172A"/>
           <text x="160" y="151" text-anchor="middle" fill="#FDE047" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOOYAH!</text>
         `,
-
-        // 3. PUBG Mobile — Spetsnaz Level-3 Helmet, Airdrop Flare Crate & Desert Horizon
         pubgm: `
           <defs>
             <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -868,25 +1186,18 @@
             </linearGradient>
           </defs>
           <rect width="320" height="180" fill="url(#bg-${uid})"/>
-          <!-- Miramar / Erangel Horizon & Flare Smoke -->
           <path d="M0 135 L65 108 L135 128 L215 100 L320 132 L320 180 L0 180 Z" fill="#0F172A" fill-opacity="0.65"/>
           <path d="M242 20 Q254 55 246 95" fill="none" stroke="#F43F5E" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8"/>
-          <!-- Level 3 Tactical Helmet Silhouette & Visor -->
           <path d="M114 94 C114 54 206 54 206 94 L206 130 L114 130 Z" fill="#334155" stroke="#0F172A" stroke-width="3"/>
           <rect x="124" y="84" width="72" height="28" rx="6" fill="#0F172A" stroke="#FBBF24" stroke-width="2.5"/>
           <rect x="132" y="92" width="56" height="10" rx="3" fill="#F59E0B"/>
-          <!-- Top Helmet Crest -->
           <rect x="150" y="54" width="20" height="24" rx="4" fill="#475569" stroke="#0F172A" stroke-width="2"/>
-          <!-- Supply Airdrop Box -->
           <rect x="46" y="106" width="38" height="32" rx="4" fill="#2563EB" stroke="#0F172A" stroke-width="2.5"/>
           <rect x="46" y="106" width="38" height="9" fill="#DC2626" stroke="#0F172A" stroke-width="2"/>
           <line x1="65" y1="106" x2="65" y2="138" stroke="#FDE047" stroke-width="2.5"/>
-          <!-- Winner Banner -->
           <rect x="108" y="138" width="104" height="20" rx="5" fill="#FBBF24" stroke="#0F172A" stroke-width="2"/>
           <text x="160" y="152" text-anchor="middle" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="800" letter-spacing="1">WINNER #1/100</text>
         `,
-
-        // 4. Genshin Impact — Celestia Sky Island, 4-Point Primogem Star & Anemo Wind Rings
         genshin: `
           <defs>
             <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -901,23 +1212,17 @@
             </linearGradient>
           </defs>
           <rect width="320" height="180" fill="url(#bg-${uid})"/>
-          <!-- Celestia & Astral Orbit Rings -->
           <circle cx="160" cy="90" r="68" fill="none" stroke="#FEF08A" stroke-opacity="0.35" stroke-width="1.8"/>
           <ellipse cx="160" cy="90" rx="118" ry="38" transform="rotate(-14 160 90)" fill="none" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="2"/>
-          <!-- Floating Teyvat Island Cliffs -->
           <polygon points="34,132 76,124 62,156 44,148" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.5"/>
           <polygon points="244,126 288,134 274,158 252,150" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.5"/>
-          <!-- Iconic 4-Point Primogem Star -->
           <path d="M160 24 L178 72 L226 90 L178 108 L160 156 L142 108 L94 90 L142 72 Z" fill="url(#primo-${uid})" stroke="#0F172A" stroke-width="2.5"/>
           <path d="M160 44 L171 79 L206 90 L171 101 L160 136 L149 101 L114 90 L149 79 Z" fill="#FEF08A" fill-opacity="0.7"/>
-          <!-- Seven Element Dots -->
           <circle cx="88" cy="44" r="5" fill="#34D399" stroke="#FFFFFF" stroke-width="1.5"/>
           <circle cx="234" cy="46" r="5" fill="#FBBF24" stroke="#FFFFFF" stroke-width="1.5"/>
           <circle cx="242" cy="112" r="4.5" fill="#C084FC" stroke="#FFFFFF" stroke-width="1.5"/>
           <circle cx="78" cy="108" r="4.5" fill="#FB7185" stroke="#FFFFFF" stroke-width="1.5"/>
         `,
-
-        // 5. Honkai: Star Rail — Astral Express Cosmic Train & Glowing Stellar Jade
         hsr: `
           <defs>
             <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -927,26 +1232,20 @@
             </linearGradient>
           </defs>
           <rect width="320" height="180" fill="url(#bg-${uid})"/>
-          <!-- Starry Warp Trail -->
           <path d="M18 142 Q145 110 304 34" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
           <path d="M18 150 Q145 118 304 44" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="10 6"/>
-          <!-- Cosmic Planet & Ring -->
           <circle cx="248" cy="118" r="28" fill="#6366F1" stroke="#E0E7FF" stroke-width="2"/>
           <ellipse cx="248" cy="118" rx="46" ry="11" transform="rotate(-22 248 118)" fill="none" stroke="#FDE047" stroke-width="2.5"/>
-          <!-- Astral Express Locomotive Silhouette -->
           <g transform="rotate(-17 152 86)">
             <rect x="86" y="68" width="128" height="32" rx="8" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5"/>
             <polygon points="214,68 238,84 214,100" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5"/>
             <rect x="96" y="75" width="96" height="8" rx="3" fill="#1E1B4B"/>
             <line x1="86" y1="90" x2="224" y2="90" stroke="#D97706" stroke-width="3"/>
           </g>
-          <!-- Glowing Stellar Jade Gem -->
           <polygon points="68,34 86,52 68,70 50,52" fill="#F472B6" stroke="#FFFFFF" stroke-width="2"/>
           <circle cx="122" cy="30" r="2.5" fill="#FEF08A"/>
           <circle cx="278" cy="70" r="2.5" fill="#FFFFFF"/>
         `,
-
-        // 6. Valorant — Radianite Spike Core, Sharp Crimson/Cyan Tactical Geometry
         valorant: `
           <defs>
             <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -956,23 +1255,17 @@
             </linearGradient>
           </defs>
           <rect width="320" height="180" fill="url(#bg-${uid})"/>
-          <!-- Tactical Grid Lines -->
           <line x1="0" y1="45" x2="320" y2="45" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
           <line x1="0" y1="135" x2="320" y2="135" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
           <polygon points="220,0 320,0 320,180 165,180" fill="#FB7185" fill-opacity="0.14"/>
-          <!-- Iconic V-Wing Emblem -->
           <path d="M92 44 L148 114 L124 136 L92 96 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
           <path d="M228 44 L166 136 L138 136 L202 44 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
-          <!-- Glowing Radianite Core Orb -->
           <circle cx="160" cy="86" r="22" fill="#0F172A" stroke="#2DD4BF" stroke-width="3"/>
           <polygon points="160,72 172,86 160,100 148,86" fill="#2DD4BF"/>
-          <!-- HUD Corner Brackets -->
           <path d="M24 34 L24 20 L42 20" fill="none" stroke="#2DD4BF" stroke-width="2.5"/>
           <path d="M296 146 L296 160 L278 160" fill="none" stroke="#2DD4BF" stroke-width="2.5"/>
           <text x="160" y="160" text-anchor="middle" fill="#FECDD3" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="800" letter-spacing="3">PROTOCOL // VP</text>
         `,
-
-        // 7. Roblox — Vibrant 3D Isometric Metaverse Blocks & Golden Hexagonal Robux Coin
         roblox: `
           <defs>
             <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -982,25 +1275,19 @@
             </linearGradient>
           </defs>
           <rect width="320" height="180" fill="url(#bg-${uid})"/>
-          <!-- Floating Metaverse Clouds & Blocks -->
           <rect x="28" y="34" width="44" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.85"/>
           <rect x="242" y="28" width="50" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.85"/>
-          <!-- Green Voxel Island Platform -->
           <polygon points="160,114 246,138 160,164 74,138" fill="#4ADE80" stroke="#0F172A" stroke-width="2.5"/>
           <polygon points="74,138 160,164 160,178 74,152" fill="#B45309" stroke="#0F172A" stroke-width="2.5"/>
           <polygon points="246,138 160,164 160,178 246,152" fill="#92400E" stroke="#0F172A" stroke-width="2.5"/>
-          <!-- Iconic Tilted Red/White Roblox Square Logo -->
           <g transform="rotate(14 134 84)">
             <rect x="104" y="54" width="60" height="60" rx="8" fill="#EF4444" stroke="#0F172A" stroke-width="3"/>
             <rect x="125" y="75" width="18" height="18" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
           </g>
-          <!-- Golden Hexagonal Robux Coin -->
           <polygon points="208,52 234,67 234,97 208,112 182,97 182,67" fill="#FBBF24" stroke="#0F172A" stroke-width="3"/>
           <polygon points="208,64 223,73 223,91 208,100 193,91 193,73" fill="#FEF08A" stroke="#0F172A" stroke-width="2"/>
           <rect x="203" y="77" width="10" height="10" fill="#0F172A"/>
         `,
-
-        // 8. Honor of Kings — Imperial Crimson & Gold Dragon Temple with Jade Orb
         hok: `
           <defs>
             <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -1010,24 +1297,20 @@
             </linearGradient>
           </defs>
           <rect width="320" height="180" fill="url(#bg-${uid})"/>
-          <!-- Imperial Golden Sun Halo -->
           <circle cx="160" cy="88" r="56" fill="#F59E0B" fill-opacity="0.25" stroke="#FDE047" stroke-width="2"/>
           <circle cx="160" cy="88" r="40" fill="none" stroke="#FDE047" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 5"/>
-          <!-- Pagoda Temple Roof Silhouette -->
           <path d="M74 134 Q160 112 246 134 L228 144 Q160 128 92 144 Z" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
           <rect x="108" y="144" width="104" height="36" fill="#1E1B18"/>
-          <!-- Golden Royal Crest & Jade Token -->
           <polygon points="160,32 194,88 160,126 126,88" fill="#FBBF24" stroke="#0F172A" stroke-width="2.5"/>
           <circle cx="160" cy="86" r="18" fill="#10B981" stroke="#FEF08A" stroke-width="3"/>
           <path d="M153 78 L153 94 M167 78 L167 94 M153 86 L167 86" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-          <!-- Golden Clouds -->
           <path d="M36 62 Q52 50 68 62 Q82 54 92 66" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
           <path d="M228 66 Q244 54 260 66 Q274 58 284 70" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
         `,
       };
 
       return `
-        <div class="relative w-full ${heightClass} overflow-hidden bg-slate-900 select-none">
+        <div class="relative w-full ${heightClass} overflow-hidden bg-slate-950 select-none">
           <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" class="w-full h-full block group-hover:scale-105 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" aria-label="${game.name}">
             ${scenes[game.id] || scenes.mlbb}
           </svg>
@@ -1048,7 +1331,7 @@
       };
 
       return `
-        <div class="${sizeClass} rounded-2xl border-2 border-ink flex items-center justify-center shadow-[3px_3px_0px_#0F172A] shrink-0" style="background-color: ${game.accentHex}">
+        <div class="${sizeClass} rounded-2xl border-2 border-slate-900 flex items-center justify-center shadow-lg shrink-0" style="background-color: ${game.accentHex}">
           <svg viewBox="0 0 64 64" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
             ${icons[game.id] || icons.mlbb}
           </svg>
@@ -1060,11 +1343,11 @@
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const styles = {
-        success: 'bg-emerald-300 border-ink text-ink',
-        error: 'bg-rose-400 border-ink text-white',
-        info: 'bg-amber-300 border-ink text-ink',
+        success: 'bg-emerald-500 border-emerald-300 text-slate-950',
+        error: 'bg-rose-500 border-rose-300 text-white',
+        info: 'bg-amber-400 border-amber-200 text-slate-950',
       };
-      toast.className = `pointer-events-auto rounded-2xl border-2 px-4 py-3 text-xs font-extrabold shadow-neo-sm flex items-center gap-2.5 transition-all duration-300 ${styles[type] || styles.info}`;
+      toast.className = `pointer-events-auto rounded-2xl border px-4 py-3 text-xs font-extrabold shadow-xl flex items-center gap-2.5 transition-all duration-300 ${styles[type] || styles.info}`;
       toast.innerHTML = `<span class="text-sm">${type === 'success' ? '✓' : type === 'error' ? '!' : '⚡'}</span><span>${message}</span>`;
       container.appendChild(toast);
 
@@ -1122,9 +1405,9 @@
           <button
             type="button"
             onclick="openGameCheckout('${g.id}')"
-            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white hover:bg-amber-200 border-2 border-ink text-xs font-extrabold text-ink shadow-[2px_2px_0px_#0F172A] transition"
+            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-700 border border-slate-700 hover:border-amber-400 text-xs font-bold text-slate-100 transition"
           >
-            <span class="w-2.5 h-2.5 rounded-full border border-ink" style="background-color: ${g.accentHex}"></span>
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${g.accentHex}"></span>
             <span>${g.shortName}</span>
           </button>
         `
@@ -1144,10 +1427,10 @@
           <button
             type="button"
             onclick="selectCategory('${cat}')"
-            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border-2 transition ${
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border transition ${
               active
-                ? 'bg-ink text-white border-ink shadow-[3px_3px_0px_#0D9488]'
-                : 'bg-white text-ink border-ink hover:bg-teal-50 shadow-[2px_2px_0px_#0F172A]'
+                ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-md shadow-amber-950/50'
+                : 'bg-slate-800/90 text-slate-200 border-slate-700 hover:border-slate-500 hover:bg-slate-800'
             }"
           >
             ${cat}
@@ -1212,14 +1495,14 @@
             <button
               type="button"
               onclick="openGameCheckout('${game.id}')"
-              class="bento-card bento-card-hover rounded-3xl overflow-hidden text-left flex flex-col justify-between group cursor-pointer bg-white"
+              class="bento-card bento-card-hover rounded-3xl overflow-hidden text-left flex flex-col justify-between group cursor-pointer bg-slate-800"
             >
               <!-- Full-Bleed Custom Game Cover Artwork -->
-              <div class="relative border-b-2 border-ink">
+              <div class="relative border-b border-slate-700">
                 ${getGameCoverArtSVG(game, 'h-32 sm:h-36')}
 
                 <!-- Floating Promo / Status Badge -->
-                <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full ${game.badgeColor} border-2 border-ink text-[10px] font-extrabold tracking-wide shadow-[2px_2px_0px_#0F172A]">
+                <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full ${game.badgeColor} text-[10px] font-extrabold tracking-wide shadow-md">
                   ${game.badge}
                 </span>
 
@@ -1232,25 +1515,25 @@
               <!-- Game Title & Starting Price -->
               <div class="pt-7 px-4 sm:px-5 pb-3.5 flex-1 flex flex-col justify-between bg-gradient-to-br ${game.cardBg}">
                 <div>
-                  <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
                     ${game.publisher}
                   </span>
-                  <h3 class="font-display font-extrabold text-sm sm:text-base text-ink group-hover:text-mint transition line-clamp-1 mt-0.5">
+                  <h3 class="font-display font-extrabold text-sm sm:text-base text-white group-hover:text-amber-400 transition line-clamp-1 mt-0.5">
                     ${game.name}
                   </h3>
                 </div>
-                <p class="text-[11px] text-slate-600 font-semibold mt-1.5">
-                  Mulai <span class="text-cobalt font-extrabold">${formatIDR(startingPrice)}</span>
+                <p class="text-[11px] text-slate-300 font-semibold mt-1.5">
+                  Mulai <span class="text-amber-400 font-extrabold">${formatIDR(startingPrice)}</span>
                 </p>
               </div>
 
               <!-- Card Bottom Action Bar -->
-              <div class="px-4 sm:px-5 py-2.5 bg-white border-t-2 border-ink flex items-center justify-between">
-                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-700">
-                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <div class="px-4 sm:px-5 py-2.5 bg-slate-900/90 border-t border-slate-700/80 flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-400">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                   INSTAN
                 </span>
-                <span class="inline-flex items-center gap-1 text-xs font-extrabold text-ink group-hover:text-mint transition">
+                <span class="inline-flex items-center gap-1 text-xs font-extrabold text-slate-200 group-hover:text-amber-400 transition">
                   <span>Top Up</span>
                   <span>→</span>
                 </span>
@@ -1301,10 +1584,10 @@
           <button
             type="button"
             onclick="openGameCheckout('${g.id}')"
-            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border-2 transition ${
+            class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition ${
               isCurrent
-                ? 'bg-amber-300 border-ink text-ink shadow-[2px_2px_0px_#0F172A]'
-                : 'bg-white border-slate-300 text-slate-700 hover:border-ink hover:text-ink'
+                ? 'bg-amber-400 border-amber-300 text-slate-950'
+                : 'bg-slate-800 border-slate-700 text-slate-300 hover:border-slate-500 hover:text-white'
             }"
           >
             ${g.shortName}
@@ -1318,11 +1601,11 @@
       banner.className = `bento-card rounded-3xl overflow-hidden mb-6 relative bg-gradient-to-r ${game.cardBg}`;
       banner.innerHTML = `
         <!-- Top Illustrated Cover Strip -->
-        <div class="relative border-b-2 border-ink">
+        <div class="relative border-b border-slate-700">
           ${getGameCoverArtSVG(game, 'h-28 sm:h-36')}
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/20 to-transparent"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/35 to-transparent"></div>
           <div class="absolute top-3 right-3 flex items-center gap-2">
-            <span class="px-3 py-1 rounded-full ${game.badgeColor} border-2 border-ink text-[11px] font-extrabold shadow-[2px_2px_0px_#0F172A]">
+            <span class="px-3 py-1 rounded-full ${game.badgeColor} text-[11px] font-extrabold shadow-md">
               ${game.badge}
             </span>
           </div>
@@ -1334,19 +1617,19 @@
             ${getGameArtworkSVG(game, 'w-16 h-16 sm:w-20 sm:h-20')}
             <div class="pt-6 sm:pt-8">
               <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-full bg-white border-2 border-ink text-[11px] font-extrabold text-ink">${game.publisher}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-emerald-300 border-2 border-ink text-[11px] font-extrabold text-ink">⚡ Otomatis 1–3 Detik</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-extrabold text-slate-200">${game.publisher}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-[11px] font-extrabold text-emerald-300">⚡ Otomatis 1–3 Detik</span>
               </div>
-              <h1 class="font-display text-xl sm:text-3xl font-extrabold text-ink">${game.name}</h1>
-              <p class="text-xs sm:text-sm text-slate-700 font-semibold mt-0.5">Top Up ${game.currencyName} Resmi &bull; Morelink Store</p>
+              <h1 class="font-display text-xl sm:text-3xl font-extrabold text-white">${game.name}</h1>
+              <p class="text-xs sm:text-sm text-slate-300 font-semibold mt-0.5">Top Up ${game.currencyName} Resmi &bull; Morelink Store</p>
             </div>
           </div>
 
           <div class="flex sm:flex-col items-start sm:items-end gap-2 shrink-0">
-            <span class="px-3 py-1.5 rounded-xl bg-white border-2 border-ink text-xs font-extrabold text-mint shadow-[2px_2px_0px_#0F172A]">
+            <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-extrabold text-emerald-400">
               ✓ Tanpa Login Akun
             </span>
-            <span class="text-[11px] font-bold text-slate-600">Layanan Aktif 24 Jam</span>
+            <span class="text-[11px] font-bold text-slate-400">Layanan Aktif 24 Jam</span>
           </div>
         </div>
       `;
@@ -1366,11 +1649,11 @@
             appState.accountValues[f.key] = f.options[0];
             return `
               <div class="${f.colSpan}">
-                <label class="block text-xs font-extrabold text-ink mb-1.5">${f.label}</label>
+                <label class="block text-xs font-extrabold text-slate-200 mb-1.5">${f.label}</label>
                 <select
                   id="field-${f.key}"
                   onchange="onAccountFieldChange('${f.key}', this.value)"
-                  class="w-full rounded-xl bg-slate-100 focus:bg-white border-2 border-ink px-3.5 py-2.5 text-xs sm:text-sm text-ink font-bold outline-none"
+                  class="w-full rounded-xl bg-slate-900 focus:bg-slate-950 border border-slate-700 focus:border-amber-400 px-3.5 py-2.5 text-xs sm:text-sm text-white font-bold outline-none"
                 >
                   ${f.options.map((opt) => `<option value="${opt}">${opt}</option>`).join('')}
                 </select>
@@ -1379,13 +1662,13 @@
           }
           return `
             <div class="${f.colSpan}">
-              <label class="block text-xs font-extrabold text-ink mb-1.5">${f.label}</label>
+              <label class="block text-xs font-extrabold text-slate-200 mb-1.5">${f.label}</label>
               <input
                 id="field-${f.key}"
                 type="text"
                 oninput="onAccountFieldChange('${f.key}', this.value)"
                 placeholder="${f.placeholder}"
-                class="w-full rounded-xl bg-slate-100 focus:bg-white border-2 border-slate-300 focus:border-ink px-3.5 py-2.5 text-xs sm:text-sm text-ink placeholder-slate-400 font-bold outline-none transition"
+                class="w-full rounded-xl bg-slate-900 focus:bg-slate-950 border border-slate-700 focus:border-amber-400 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 font-bold outline-none transition"
               />
             </div>
           `;
@@ -1394,11 +1677,11 @@
 
       fieldsHtml += `
         <div class="sm:col-span-12 pt-1 flex flex-wrap items-center justify-between gap-3">
-          <p class="text-[11px] text-slate-500 font-semibold">Pastikan User ID sudah benar sebelum melakukan pembayaran.</p>
+          <p class="text-[11px] text-slate-400 font-semibold">Pastikan User ID sudah benar sebelum melakukan pembayaran.</p>
           <button
             type="button"
             onclick="verifyCurrentAccount()"
-            class="px-5 py-2.5 rounded-xl bg-ink hover:bg-cobalt text-white border-2 border-ink text-xs sm:text-sm font-extrabold shadow-[3px_3px_0px_#0D9488] transition flex items-center gap-2"
+            class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-2"
           >
             <span>🔍 Cek Nickname</span>
           </button>
@@ -1477,12 +1760,12 @@
       const btnPass = document.getElementById('tab-pass');
 
       if (tab === 'instant') {
-        btnInstant.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold transition bg-ink text-white';
-        btnPass.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold transition text-slate-700 hover:text-ink';
+        btnInstant.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold transition bg-amber-400 text-slate-950';
+        btnPass.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold transition text-slate-300 hover:text-white';
         appState.selectedItemId = game.instantItems[0].id;
       } else {
-        btnPass.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold transition bg-ink text-white';
-        btnInstant.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold transition text-slate-700 hover:text-ink';
+        btnPass.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold transition bg-amber-400 text-slate-950';
+        btnInstant.className = 'px-4 py-1.5 rounded-full text-xs font-extrabold transition text-slate-300 hover:text-white';
         appState.selectedItemId = game.passItems[0].id;
       }
 
@@ -1509,22 +1792,22 @@
             >
               ${
                 item.tag
-                  ? `<span class="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-amber-300 border-2 border-ink text-ink text-[10px] font-extrabold tracking-wide shadow-[1px_1px_0px_#0F172A]">${item.tag}</span>`
+                  ? `<span class="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold tracking-wide shadow">${item.tag}</span>`
                   : ''
               }
               <div>
-                <div class="text-xs sm:text-sm font-extrabold text-ink leading-snug pr-2">${item.name}</div>
+                <div class="text-xs sm:text-sm font-extrabold text-white leading-snug pr-2">${item.name}</div>
                 ${
                   item.bonus
-                    ? `<div class="text-[11px] font-bold text-mint mt-0.5">${item.bonus}</div>`
+                    ? `<div class="text-[11px] font-bold text-emerald-400 mt-0.5">${item.bonus}</div>`
                     : `<div class="text-[11px] text-slate-400 font-medium mt-0.5">Pengiriman Instan</div>`
                 }
               </div>
 
-              <div class="mt-3 pt-2.5 border-t border-slate-200 flex items-center justify-between">
-                <span class="text-xs sm:text-sm font-display font-extrabold ${isSelected ? 'text-cobalt' : 'text-ink'}">${formatIDR(item.price)}</span>
-                <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-extrabold ${
-                  isSelected ? 'border-ink bg-teal-400 text-ink' : 'border-slate-300'
+              <div class="mt-3 pt-2.5 border-t border-slate-700/80 flex items-center justify-between">
+                <span class="text-xs sm:text-sm font-display font-extrabold ${isSelected ? 'text-amber-400' : 'text-slate-100'}">${formatIDR(item.price)}</span>
+                <span class="w-5 h-5 rounded-full border flex items-center justify-center text-[10px] font-extrabold ${
+                  isSelected ? 'border-amber-300 bg-amber-400 text-slate-950' : 'border-slate-600'
                 }">
                   ${isSelected ? '✓' : ''}
                 </span>
@@ -1601,14 +1884,14 @@
               >
                 <div>
                   <div class="flex items-center gap-1.5">
-                    <span class="text-xs sm:text-sm font-extrabold text-ink">${m.name}</span>
-                    ${m.tag ? `<span class="px-1.5 py-0.5 rounded bg-teal-200 border border-ink text-ink text-[9px] font-extrabold">${m.tag}</span>` : ''}
+                    <span class="text-xs sm:text-sm font-extrabold text-white">${m.name}</span>
+                    ${m.tag ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 text-[9px] font-extrabold">${m.tag}</span>` : ''}
                   </div>
-                  <div class="text-[11px] text-slate-500 font-medium mt-0.5">${m.subtitle}</div>
+                  <div class="text-[11px] text-slate-400 font-medium mt-0.5">${m.subtitle}</div>
                 </div>
                 <div class="text-right shrink-0">
-                  <div class="text-xs sm:text-sm font-display font-extrabold ${isSelected ? 'text-mint' : 'text-ink'}">${formatIDR(calc.total)}</div>
-                  <div class="text-[10px] text-slate-400 font-semibold">Total</div>
+                  <div class="text-xs sm:text-sm font-display font-extrabold ${isSelected ? 'text-amber-400' : 'text-slate-100'}">${formatIDR(calc.total)}</div>
+                  <div class="text-[10px] text-slate-500 font-semibold">Total</div>
                 </div>
               </button>
             `;
@@ -1616,19 +1899,19 @@
           .join('');
 
         return `
-          <div class="rounded-2xl border-2 border-ink bg-slate-50 overflow-hidden">
+          <div class="rounded-2xl border border-slate-700 bg-slate-900/60 overflow-hidden">
             <button
               type="button"
               onclick="togglePaymentGroup('${grp.groupId}')"
-              class="w-full px-4 py-3.5 flex items-center justify-between text-left bg-white hover:bg-slate-50 transition"
+              class="w-full px-4 py-3.5 flex items-center justify-between text-left bg-slate-800/80 hover:bg-slate-800 transition"
             >
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs sm:text-sm font-extrabold text-ink">${grp.title}</span>
-                <span class="px-2.5 py-0.5 rounded-full border border-ink text-[10px] font-extrabold ${grp.badgeClass}">${grp.badge}</span>
+                <span class="text-xs sm:text-sm font-extrabold text-white">${grp.title}</span>
+                <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold ${grp.badgeClass}">${grp.badge}</span>
               </div>
-              <span class="text-ink font-extrabold text-xs transition-transform ${isOpen ? 'rotate-180' : ''}">▼</span>
+              <span class="text-slate-300 font-extrabold text-xs transition-transform ${isOpen ? 'rotate-180' : ''}">▼</span>
             </button>
-            <div class="${isOpen ? 'grid' : 'hidden'} grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 border-t-2 border-slate-200 bg-slate-50/70">
+            <div class="${isOpen ? 'grid' : 'hidden'} grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 border-t border-slate-800 bg-slate-950/40">
               ${methodsHtml}
             </div>
           </div>
@@ -1657,7 +1940,7 @@
       if (!raw) {
         appState.appliedPromo = null;
         feedback.innerHTML =
-          'Klik cepat: <button type="button" onclick="quickApplyPromo(\'MORELINK10\')" class="text-mint font-mono font-extrabold underline">MORELINK10</button> (10%) &bull; <button type="button" onclick="quickApplyPromo(\'BORN2SHARE\')" class="text-cobalt font-mono font-extrabold underline">BORN2SHARE</button> (-Rp5.000)';
+          'Klik cepat: <button type="button" onclick="quickApplyPromo(\'MORELINK10\')" class="text-emerald-400 font-mono font-extrabold underline">MORELINK10</button> (10%) &bull; <button type="button" onclick="quickApplyPromo(\'BORN2SHARE\')" class="text-amber-400 font-mono font-extrabold underline">BORN2SHARE</button> (-Rp5.000)';
         renderPaymentGroups();
         updateCheckoutSummary();
         return;
@@ -1665,11 +1948,11 @@
 
       if (PROMO_CODES[raw]) {
         appState.appliedPromo = PROMO_CODES[raw];
-        feedback.innerHTML = `<span class="text-emerald-700 font-extrabold">✓ Promo ${raw} aktif (${PROMO_CODES[raw].desc})</span>`;
+        feedback.innerHTML = `<span class="text-emerald-400 font-extrabold">✓ Promo ${raw} aktif (${PROMO_CODES[raw].desc})</span>`;
         showToast(`Kode promo ${raw} berhasil digunakan!`, 'success');
       } else {
         appState.appliedPromo = null;
-        feedback.innerHTML = `<span class="text-rose-600 font-extrabold">✕ Kode "${raw}" tidak valid. Coba MORELINK10 atau BORN2SHARE.</span>`;
+        feedback.innerHTML = `<span class="text-rose-400 font-extrabold">✕ Kode "${raw}" tidak valid. Coba MORELINK10 atau BORN2SHARE.</span>`;
         showToast('Kode promo tidak ditemukan.', 'error');
       }
 
@@ -1692,13 +1975,13 @@
       const nickEl = document.getElementById('sum-nickname');
       if (appState.verifiedAccount) {
         nickEl.textContent = `${appState.verifiedAccount.nickname} (${appState.verifiedAccount.meta})`;
-        nickEl.className = 'font-extrabold text-emerald-700 text-right';
+        nickEl.className = 'font-extrabold text-emerald-400 text-right';
       } else if (appState.accountValues.id) {
         nickEl.textContent = `ID: ${appState.accountValues.id} (Klik Cek Nickname)`;
-        nickEl.className = 'font-bold text-amber-700 text-right';
+        nickEl.className = 'font-bold text-amber-400 text-right';
       } else {
         nickEl.textContent = 'Belum diisi';
-        nickEl.className = 'font-bold text-rose-600 text-right';
+        nickEl.className = 'font-bold text-rose-400 text-right';
       }
 
       document.getElementById('sum-base').textContent = formatIDR(calc.base);
@@ -1785,17 +2068,17 @@
         const prefixMap = { bca: '3901', mandiri: '88708', bri: '26215', bni: '8808', alfamart: 'MLK-ALFA-', indomaret: 'MLK-IDM-' };
         const payCode = (prefixMap[order.paymentId] || '8800') + Math.floor(100000000 + Math.random() * 900000000);
         instructionBox.innerHTML = `
-          <p class="text-xs text-slate-600 font-bold mb-2">Nomor Virtual Account / Kode Pembayaran (${order.paymentName})</p>
-          <div class="flex items-center justify-center gap-2 bg-white border-2 border-ink rounded-xl py-2.5 px-3">
-            <span id="va-pay-code" class="font-mono font-extrabold text-base sm:text-lg text-cobalt tracking-wider">${payCode}</span>
-            <button type="button" onclick="copyTextValue('va-pay-code')" class="px-2.5 py-1 rounded-lg bg-amber-300 border border-ink text-ink text-xs font-extrabold">Salin</button>
+          <p class="text-xs text-slate-300 font-bold mb-2">Nomor Virtual Account / Kode Pembayaran (${order.paymentName})</p>
+          <div class="flex items-center justify-center gap-2 bg-slate-900 border border-slate-700 rounded-xl py-2.5 px-3">
+            <span id="va-pay-code" class="font-mono font-extrabold text-base sm:text-lg text-amber-400 tracking-wider">${payCode}</span>
+            <button type="button" onclick="copyTextValue('va-pay-code')" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">Salin</button>
           </div>
-          <p class="text-[11px] text-slate-500 font-medium mt-2">Sistem mengecek pembayaran secara otomatis dalam hitungan detik.</p>
+          <p class="text-[11px] text-slate-400 font-medium mt-2">Sistem mengecek pembayaran secara otomatis dalam hitungan detik.</p>
         `;
       } else {
         instructionBox.innerHTML = `
-          <p class="text-xs text-slate-600 font-bold mb-2">Scan Kode QRIS via ${order.paymentName}</p>
-          <div class="w-40 h-40 mx-auto bg-white p-2.5 rounded-2xl border-2 border-ink shadow-[3px_3px_0px_#0F172A] flex items-center justify-center">
+          <p class="text-xs text-slate-300 font-bold mb-2">Scan Kode QRIS via ${order.paymentName}</p>
+          <div class="w-40 h-40 mx-auto bg-white p-2.5 rounded-2xl border-2 border-amber-400 shadow-lg flex items-center justify-center">
             <svg viewBox="0 0 100 100" class="w-full h-full fill-slate-900">
               <rect x="6" y="6" width="26" height="26" rx="3"/><rect x="10" y="10" width="18" height="18" fill="white"/><rect x="14" y="14" width="10" height="10"/>
               <rect x="68" y="6" width="26" height="26" rx="3"/><rect x="72" y="10" width="18" height="18" fill="white"/><rect x="76" y="14" width="10" height="10"/>
@@ -1807,7 +2090,7 @@
               <rect x="78" y="74" width="14" height="8"/><rect x="46" y="82" width="10" height="10"/>
             </svg>
           </div>
-          <p class="text-[11px] text-slate-600 font-bold mt-2">MORELINK STORE INDONESIA &bull; NMID: ID20261215889</p>
+          <p class="text-[11px] text-slate-400 font-bold mt-2">MORELINK STORE INDONESIA &bull; NMID: ID20261215889</p>
         `;
       }
 
@@ -1888,10 +2171,10 @@
 
       if (orders.length === 0) {
         container.innerHTML = `
-          <div class="rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 p-8 text-center">
+          <div class="rounded-2xl bg-slate-950/60 border border-dashed border-slate-700 p-8 text-center">
             <div class="text-3xl mb-2">🧾</div>
-            <p class="text-xs sm:text-sm font-extrabold text-ink">Belum ada riwayat transaksi</p>
-            <p class="text-xs text-slate-500 font-medium mt-1">Pesanan top up yang kamu buat akan otomatis tersimpan di sini.</p>
+            <p class="text-xs sm:text-sm font-extrabold text-white">Belum ada riwayat transaksi</p>
+            <p class="text-xs text-slate-400 font-medium mt-1">Pesanan top up yang kamu buat akan otomatis tersimpan di sini.</p>
           </div>
         `;
         return;
@@ -1901,22 +2184,24 @@
         .map((o) => {
           const isSuccess = o.status === 'Sukses';
           return `
-            <div class="rounded-2xl bg-slate-50 border-2 border-ink p-4 flex flex-col gap-2 shadow-[2px_2px_0px_#0F172A]">
+            <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-4 flex flex-col gap-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-mono text-xs font-extrabold text-cobalt">${o.invoiceId}</span>
-                <span class="px-2.5 py-0.5 rounded-full border border-ink text-[10px] font-extrabold ${
-                  isSuccess ? 'bg-emerald-300 text-ink' : 'bg-amber-300 text-ink'
+                <span class="font-mono text-xs font-extrabold text-sky-400">${o.invoiceId}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${
+                  isSuccess
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    : 'bg-amber-400/20 text-amber-300 border border-amber-400/40'
                 }">
                   ${o.status}
                 </span>
               </div>
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="text-xs sm:text-sm font-extrabold text-ink">${o.gameName} — ${o.itemName}</div>
-                  <div class="text-[11px] text-slate-600 font-medium">Akun: ${o.accountNickname} (${o.accountMeta}) &bull; ${o.paymentName}</div>
+                  <div class="text-xs sm:text-sm font-extrabold text-white">${o.gameName} — ${o.itemName}</div>
+                  <div class="text-[11px] text-slate-400 font-medium">Akun: ${o.accountNickname} (${o.accountMeta}) &bull; ${o.paymentName}</div>
                 </div>
                 <div class="text-right shrink-0">
-                  <div class="text-xs sm:text-sm font-display font-extrabold text-mint">${o.totalFormatted}</div>
+                  <div class="text-xs sm:text-sm font-display font-extrabold text-amber-400">${o.totalFormatted}</div>
                   <div class="text-[10px] text-slate-500 font-medium">${o.createdAt}</div>
                 </div>
               </div>
