@@ -771,356 +771,268 @@
 
   <script>
     // =========================================================================
-    // 1. MASTER DATA: CATEGORIES, 8 TRENDING GAMES & PAYMENT CHANNELS
-    // =========================================================================
-    const CATEGORIES = ['Semua Game', 'Populer', 'MOBA & Battle Royale', 'RPG & Gacha', 'Voucher'];
-
-    const GAMES_DATA = [
-      {
-        id: 'mlbb',
-        name: 'Mobile Legends: Bang Bang',
-        shortName: 'MLBB',
-        publisher: 'Moonton',
-        badge: 'TERLARIS #1',
-        badgeColor: 'bg-amber-300 text-ink',
-        categories: ['Populer', 'MOBA & Battle Royale'],
-        cardBg: 'from-blue-50 via-white to-amber-50',
-        accentHex: '#2563EB',
-        currencyName: 'Diamonds',
-        demoAccount: { id: '849201948', zone: '12405', nickname: 'MLK_KaguraPro' },
-        fields: [
-          { key: 'id', label: 'User ID', placeholder: 'Contoh: 849201948', colSpan: 'sm:col-span-7', type: 'text' },
-          { key: 'zone', label: 'Zone ID', placeholder: '12405', colSpan: 'sm:col-span-5', type: 'text' },
-        ],
-        helperText: 'Klik foto profil di pojok kiri atas lobi MLBB untuk melihat User ID & (Zone ID).',
-        instantItems: [
-          { id: 'ml-5', name: '5 Diamonds', bonus: '+0 Bonus', price: 1500, tag: '' },
-          { id: 'ml-28', name: '28 Diamonds', bonus: '+3 Bonus', price: 8200, tag: '' },
-          { id: 'ml-86', name: '86 Diamonds', bonus: '+8 Bonus', price: 22500, tag: 'POPULER' },
-          { id: 'ml-172', name: '172 Diamonds', bonus: '+16 Bonus', price: 44500, tag: '' },
-          { id: 'ml-257', name: '257 Diamonds', bonus: '+23 Bonus', price: 66000, tag: 'HEMAT' },
-          { id: 'ml-706', name: '706 Diamonds', bonus: '+81 Bonus', price: 179000, tag: 'BEST VALUE' },
-        ],
-        passItems: [
-          { id: 'ml-wdp', name: 'Weekly Diamond Pass', bonus: '220 Diamonds Total', price: 28500, tag: 'WAJIB BELI' },
-          { id: 'ml-twilight', name: 'Twilight Pass', bonus: 'Skin Eksklusif + Tiket', price: 145000, tag: '' },
-        ],
-      },
-      {
-        id: 'ff',
-        name: 'Free Fire',
-        shortName: 'Free Fire',
-        publisher: 'Garena',
-        badge: 'INSTAN 1 DETIK',
-        badgeColor: 'bg-teal-300 text-ink',
-        categories: ['Populer', 'MOBA & Battle Royale'],
-        cardBg: 'from-orange-50 via-white to-amber-50',
-        accentHex: '#EA580C',
-        currencyName: 'Diamonds',
-        demoAccount: { id: '2948105739', nickname: 'Morelink_Booyah' },
-        fields: [
-          { key: 'id', label: 'Player ID', placeholder: 'Masukkan Player ID (cth: 2948105739)', colSpan: 'sm:col-span-12', type: 'text' },
-        ],
-        helperText: 'Buka profil pojok kiri atas lobi Free Fire lalu salin Player ID angka.',
-        instantItems: [
-          { id: 'ff-12', name: '12 Diamonds', bonus: '', price: 2000, tag: '' },
-          { id: 'ff-70', name: '70 Diamonds', bonus: '', price: 9800, tag: 'POPULER' },
-          { id: 'ff-140', name: '140 Diamonds', bonus: '', price: 19500, tag: '' },
-          { id: 'ff-355', name: '355 Diamonds', bonus: '', price: 48500, tag: 'HEMAT' },
-          { id: 'ff-720', name: '720 Diamonds', bonus: '', price: 96000, tag: 'BEST VALUE' },
-          { id: 'ff-1450', name: '1450 Diamonds', bonus: '', price: 192000, tag: '' },
-        ],
-        passItems: [
-          { id: 'ff-mm', name: 'Membership Mingguan', bonus: '450 Diamonds Total', price: 29000, tag: 'TERLARIS' },
-          { id: 'ff-mb', name: 'Membership Bulanan', bonus: '2600 Diamonds Total', price: 86000, tag: 'HEMAT' },
-        ],
-      },
-      {
-        id: 'pubgm',
-        name: 'PUBG Mobile',
-        shortName: 'PUBG Mobile',
-        publisher: 'Level Infinite',
-        badge: 'PROMO UC',
-        badgeColor: 'bg-sky-300 text-ink',
-        categories: ['Populer', 'MOBA & Battle Royale'],
-        cardBg: 'from-amber-50 via-white to-yellow-50',
-        accentHex: '#D97706',
-        currencyName: 'Unknown Cash (UC)',
-        demoAccount: { id: '5194820471', nickname: 'MLK_SniperID' },
-        fields: [
-          { key: 'id', label: 'Character ID', placeholder: 'Masukkan Character ID (cth: 5194820471)', colSpan: 'sm:col-span-12', type: 'text' },
-        ],
-        helperText: 'Klik avatar profil di pojok kanan atas lobi PUBG Mobile untuk melihat Character ID.',
-        instantItems: [
-          { id: 'pubg-60', name: '60 UC', bonus: '', price: 14500, tag: '' },
-          { id: 'pubg-325', name: '300 + 25 UC', bonus: '+25 Bonus', price: 72000, tag: 'POPULER' },
-          { id: 'pubg-660', name: '600 + 60 UC', bonus: '+60 Bonus', price: 143000, tag: 'ROYALE PASS' },
-          { id: 'pubg-1800', name: '1500 + 300 UC', bonus: '+300 Bonus', price: 355000, tag: 'BEST VALUE' },
-        ],
-        passItems: [
-          { id: 'pubg-prime', name: 'Prime Plus Subscription', bonus: '900 UC + Voucher', price: 149000, tag: 'POPULER' },
-        ],
-      },
-      {
-        id: 'genshin',
-        name: 'Genshin Impact',
-        shortName: 'Genshin Impact',
-        publisher: 'HoYoverse',
-        badge: '2X BONUS AKTIF',
-        badgeColor: 'bg-purple-300 text-ink',
-        categories: ['Populer', 'RPG & Gacha'],
-        cardBg: 'from-violet-50 via-white to-sky-50',
-        accentHex: '#7C3AED',
-        currencyName: 'Genesis Crystals',
-        demoAccount: { id: '809481724', server: 'Asia', nickname: 'Traveler_Morelink' },
-        fields: [
-          { key: 'id', label: 'UID Genshin', placeholder: '9 digit UID (cth: 809481724)', colSpan: 'sm:col-span-7', type: 'text' },
-          {
-            key: 'server',
-            label: 'Server',
-            colSpan: 'sm:col-span-5',
-            type: 'select',
-            options: ['Asia', 'America', 'Europe', 'TW, HK, MO'],
-          },
-        ],
-        helperText: 'Lihat 9 digit UID di pojok kanan bawah layar game atau di menu Paimon.',
-        instantItems: [
-          { id: 'gi-60', name: '60 Genesis Crystals', bonus: '', price: 14900, tag: '' },
-          { id: 'gi-300', name: '300 Genesis Crystals', bonus: '+30 Bonus', price: 73000, tag: 'POPULER' },
-          { id: 'gi-980', name: '980 Genesis Crystals', bonus: '+110 Bonus', price: 229000, tag: '' },
-          { id: 'gi-1980', name: '1980 Genesis Crystals', bonus: '+260 Bonus', price: 449000, tag: 'HEMAT' },
-          { id: 'gi-3280', name: '3280 Genesis Crystals', bonus: '+600 Bonus', price: 739000, tag: '' },
-          { id: 'gi-6480', name: '6480 Genesis Crystals', bonus: '+1600 Bonus', price: 1469000, tag: 'MAX VALUE' },
-        ],
-        passItems: [
-          { id: 'gi-welkin', name: 'Blessing of the Welkin Moon', bonus: '3000 Primogems / 30 Hari', price: 73000, tag: 'TERLARIS' },
-        ],
-      },
-      {
-        id: 'hsr',
-        name: 'Honkai: Star Rail',
-        shortName: 'Star Rail',
-        publisher: 'HoYoverse',
-        badge: 'POPULER',
-        badgeColor: 'bg-indigo-300 text-ink',
-        categories: ['RPG & Gacha'],
-        cardBg: 'from-indigo-50 via-white to-cyan-50',
-        accentHex: '#4F46E5',
-        currencyName: 'Oneiric Shards',
-        demoAccount: { id: '801948271', server: 'Asia', nickname: 'Trailblazer_MLK' },
-        fields: [
-          { key: 'id', label: 'UID Star Rail', placeholder: '9 digit UID (cth: 801948271)', colSpan: 'sm:col-span-7', type: 'text' },
-          {
-            key: 'server',
-            label: 'Server',
-            colSpan: 'sm:col-span-5',
-            type: 'select',
-            options: ['Asia', 'America', 'Europe', 'TW, HK, MO'],
-          },
-        ],
-        helperText: 'Salin UID dari menu Smartphone di pojok kiri atas layar permainan.',
-        instantItems: [
-          { id: 'hsr-60', name: '60 Oneiric Shards', bonus: '', price: 14900, tag: '' },
-          { id: 'hsr-300', name: '300 Oneiric Shards', bonus: '+30 Bonus', price: 73000, tag: 'POPULER' },
-          { id: 'hsr-980', name: '980 Oneiric Shards', bonus: '+110 Bonus', price: 229000, tag: '' },
-          { id: 'hsr-1980', name: '1980 Oneiric Shards', bonus: '+260 Bonus', price: 449000, tag: 'HEMAT' },
-        ],
-        passItems: [
-          { id: 'hsr-supply', name: 'Express Supply Pass', bonus: '3000 Stellar Jade / 30 Hari', price: 73000, tag: 'WAJIB BELI' },
-        ],
-      },
-      {
-        id: 'valorant',
-        name: 'Valorant',
-        shortName: 'Valorant',
-        publisher: 'Riot Games',
-        badge: 'INSTAN VP',
-        badgeColor: 'bg-rose-300 text-ink',
-        categories: ['Populer', 'MOBA & Battle Royale'],
-        cardBg: 'from-rose-50 via-white to-slate-100',
-        accentHex: '#E11D48',
-        currencyName: 'Valorant Points (VP)',
-        demoAccount: { id: 'MorelinkID#7721', nickname: 'MorelinkID#7721' },
-        fields: [
-          { key: 'id', label: 'Riot ID & Tagline', placeholder: 'Contoh: MorelinkID#7721', colSpan: 'sm:col-span-12', type: 'text' },
-        ],
-        helperText: 'Masukkan Riot ID lengkap beserta tanda pagar (#), contoh: NamaKamu#ID1.',
-        instantItems: [
-          { id: 'val-475', name: '475 VP', bonus: '', price: 54000, tag: '' },
-          { id: 'val-1000', name: '1000 VP', bonus: '', price: 108000, tag: 'POPULER' },
-          { id: 'val-2050', name: '2050 VP', bonus: '', price: 215000, tag: 'BUNDLE SKIN' },
-          { id: 'val-3650', name: '3650 VP', bonus: '', price: 375000, tag: 'BEST VALUE' },
-        ],
-        passItems: [
-          { id: 'val-bp', name: 'Paket Battlepass (1000 VP)', bonus: 'Cukup untuk 1 Act Pass', price: 108000, tag: 'POPULER' },
-        ],
-      },
-      {
-        id: 'roblox',
-        name: 'Roblox Voucher',
-        shortName: 'Roblox',
-        publisher: 'Roblox Corp',
-        badge: 'KODE INSTAN',
-        badgeColor: 'bg-emerald-300 text-ink',
-        categories: ['Populer', 'Voucher'],
-        cardBg: 'from-emerald-50 via-white to-teal-50',
-        accentHex: '#059669',
-        currencyName: 'Robux Digital Gift Card',
-        demoAccount: { id: 'MorelinkBuilder', nickname: 'MorelinkBuilder' },
-        fields: [
-          { key: 'id', label: 'Username Roblox', placeholder: 'Masukkan Username Roblox', colSpan: 'sm:col-span-12', type: 'text' },
-        ],
-        helperText: 'Kode Digital Gift Card Roblox langsung muncul di struk & siap ditukar di roblox.com/redeem.',
-        instantItems: [
-          { id: 'rbx-400', name: '400 Robux Gift Card', bonus: 'Item Virtual Gratis', price: 74000, tag: 'POPULER' },
-          { id: 'rbx-800', name: '800 Robux Gift Card', bonus: 'Item Virtual Gratis', price: 145000, tag: '' },
-          { id: 'rbx-1700', name: '1700 Robux Gift Card', bonus: 'Item Virtual Gratis', price: 289000, tag: 'HEMAT' },
-          { id: 'rbx-4500', name: '4500 Robux Gift Card', bonus: 'Item Virtual Gratis', price: 719000, tag: 'BEST VALUE' },
-        ],
-        passItems: [
-          { id: 'rbx-prem', name: 'Roblox Premium 1000', bonus: '1000 Robux / Bulan', price: 149000, tag: 'POPULER' },
-        ],
-      },
-      {
-        id: 'hok',
-        name: 'Honor of Kings',
-        shortName: 'Honor of Kings',
-        publisher: 'Level Infinite',
-        badge: 'DISKON BARU',
-        badgeColor: 'bg-amber-300 text-ink',
-        categories: ['MOBA & Battle Royale'],
-        cardBg: 'from-amber-50 via-white to-orange-50',
-        accentHex: '#B45309',
-        currencyName: 'Tokens',
-        demoAccount: { id: '7492018462910', nickname: 'MLK_LamMid' },
-        fields: [
-          { key: 'id', label: 'Player UID', placeholder: 'Masukkan Player UID Honor of Kings', colSpan: 'sm:col-span-12', type: 'text' },
-        ],
-        helperText: 'Buka profil pemain di pojok kiri atas lobi, lalu salin UID di bawah nama karakter.',
-        instantItems: [
-          { id: 'hok-80', name: '80 Tokens', bonus: '+8 Bonus', price: 14500, tag: '' },
-          { id: 'hok-240', name: '240 Tokens', bonus: '+17 Bonus', price: 43000, tag: 'POPULER' },
-          { id: 'hok-400', name: '400 Tokens', bonus: '+32 Bonus', price: 71500, tag: '' },
-          { id: 'hok-800', name: '800 Tokens', bonus: '+95 Bonus', price: 142000, tag: 'BEST VALUE' },
-        ],
-        passItems: [
-          { id: 'hok-weekly', name: 'Weekly Card Plus', bonus: '380 Tokens Total', price: 28000, tag: 'TERLARIS' },
-        ],
-      },
-    ];
-
-    const PAYMENT_GROUPS = [
-      {
-        groupId: 'qris',
-        title: 'QRIS (Semua E-Wallet & Mobile Banking)',
-        badge: 'OTOMATIS 1 DETIK',
-        badgeClass: 'bg-teal-300 text-ink',
-        methods: [
-          { id: 'qris', name: 'QRIS Instan', subtitle: 'Scan via DANA, GoPay, OVO, BCA, Livin, BRImo', feeType: 'percent', feeValue: 0.007, tag: 'TERCEPAT' },
-        ],
-      },
-      {
-        groupId: 'ewallet',
-        title: 'E-Wallet Instan',
-        badge: 'PRAKTIS',
-        badgeClass: 'bg-blue-200 text-ink',
-        methods: [
-          { id: 'dana', name: 'DANA', subtitle: 'Bayar langsung dari saldo DANA', feeType: 'percent', feeValue: 0.015, tag: '' },
-          { id: 'gopay', name: 'GoPay', subtitle: 'Konfirmasi instan aplikasi Gojek', feeType: 'percent', feeValue: 0.015, tag: '' },
-          { id: 'ovo', name: 'OVO', subtitle: 'Push notif ke aplikasi OVO', feeType: 'percent', feeValue: 0.015, tag: '' },
-          { id: 'shopeepay', name: 'ShopeePay', subtitle: 'Scan / Redirect aplikasi Shopee', feeType: 'percent', feeValue: 0.015, tag: '' },
-        ],
-      },
-      {
-        groupId: 'va',
-        title: 'Transfer Bank (Virtual Account)',
-        badge: 'NOMINAL BESAR',
-        badgeClass: 'bg-amber-200 text-ink',
-        methods: [
-          { id: 'bca', name: 'BCA Virtual Account', subtitle: 'Cek otomatis m-BCA & KlikBCA', feeType: 'flat', feeValue: 3500, tag: '' },
-          { id: 'mandiri', name: 'Mandiri Virtual Account', subtitle: 'Livin by Mandiri & ATM', feeType: 'flat', feeValue: 3500, tag: '' },
-          { id: 'bri', name: 'BRI Virtual Account', subtitle: 'BRImo & ATM Bersama', feeType: 'flat', feeValue: 3500, tag: '' },
-          { id: 'bni', name: 'BNI Virtual Account', subtitle: 'wondr by BNI & Mobile Banking', feeType: 'flat', feeValue: 3500, tag: '' },
-        ],
-      },
-      {
-        groupId: 'retail',
-        title: 'Gerai Minimarket',
-        badge: 'TUNAI',
-        badgeClass: 'bg-rose-200 text-ink',
-        methods: [
-          { id: 'alfamart', name: 'Alfamart / Alfamidi', subtitle: 'Tunjukkan kode bayar di kasir', feeType: 'flat', feeValue: 4500, tag: '' },
-          { id: 'indomaret', name: 'Indomaret / Ceriamart', subtitle: 'Bayar tunai di kasir terdekat', feeType: 'flat', feeValue: 4500, tag: '' },
-        ],
-      },
-    ];
-
-    const PROMO_CODES = {
-      MORELINK10: { code: 'MORELINK10', type: 'percent', value: 0.1, maxDiscount: 15000, desc: 'Diskon 10% (maks. Rp15.000)' },
-      BORN2SHARE: { code: 'BORN2SHARE', type: 'flat', value: 5000, maxDiscount: 5000, desc: 'Potongan langsung Rp5.000' },
-    };
-
-    // =========================================================================
-    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
-    // =========================================================================
-    const STORAGE_KEY = 'morelink_store_orders_v1';
-
-    let appState = {
-      activeCategory: 'Semua Game',
-      searchQuery: '',
-      selectedGameId: null,
-      accountValues: {},
-      verifiedAccount: null,
-      activeItemTab: 'instant',
-      selectedItemId: null,
-      selectedPaymentId: 'qris',
-      openPaymentGroups: { qris: true, ewallet: true, va: false, retail: false },
-      appliedPromo: null,
-      currentInvoice: null,
-      invoiceTimer: null,
-      flashSeconds: 3 * 3600 + 45 * 60 + 19,
-    };
-
-    function getSavedOrders() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-      } catch (e) {
-        return [];
-      }
-    }
-
-    function saveOrderToStorage(orderObj) {
-      try {
-        const list = getSavedOrders();
-        const existingIdx = list.findIndex((o) => o.invoiceId === orderObj.invoiceId);
-        if (existingIdx >= 0) {
-          list[existingIdx] = orderObj;
-        } else {
-          list.unshift(orderObj);
-        }
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
-        updateOrderBadgeCount();
-      } catch (e) {
-        console.error('Gagal menyimpan riwayat pesanan:', e);
-      }
-    }
-
-    function updateOrderBadgeCount() {
-      const orders = getSavedOrders();
-      const badge = document.getElementById('order-badge-count');
-      if (orders.length > 0) {
-        badge.textContent = orders.length;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    // =========================================================================
-    // 3. FORMATTING & CUSTOM GAME HEXAGONAL EMBLEM GENERATOR
+    // 3. FORMATTING & CUSTOM GAME ILLUSTRATED COVER ART GENERATOR
     // =========================================================================
     function formatIDR(num) {
       return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    /**
+     * Menghasilkan ilustrasi sampul (cover art) 16:10 bertema khusus untuk tiap game
+     * menggunakan SVG vektor berlapis sehingga tajam di semua layar & bebas broken link.
+     */
+    function getGameCoverArtSVG(game, heightClass = 'h-32 sm:h-36') {
+      const uid = `${game.id}-${Math.random().toString(36).slice(2, 7)}`;
+
+      const scenes = {
+        // 1. Mobile Legends: Bang Bang — Royal MOBA Crystal Nexus, Golden Sword & Cosmic Energy
+        mlbb: `
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0F172A"/>
+              <stop offset="52%" stop-color="#1D4ED8"/>
+              <stop offset="100%" stop-color="#0284C7"/>
+            </linearGradient>
+            <linearGradient id="gold-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="50%" stop-color="#F59E0B"/>
+              <stop offset="100%" stop-color="#B45309"/>
+            </linearGradient>
+            <radialGradient id="glow-${uid}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.75"/>
+              <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bg-${uid})"/>
+          <circle cx="160" cy="90" r="82" fill="url(#glow-${uid})"/>
+          <!-- Cosmic MOBA Lane Rings -->
+          <ellipse cx="160" cy="112" rx="125" ry="34" fill="none" stroke="#60A5FA" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 6"/>
+          <path d="M25 150 L110 85 L210 85 L295 150" fill="none" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="3"/>
+          <!-- Golden Wing Crest -->
+          <path d="M160 44 L92 66 L112 96 L160 82 L208 96 L228 66 Z" fill="url(#gold-${uid})" stroke="#0F172A" stroke-width="2.5"/>
+          <!-- Glowing Mythic Crystal Nexus -->
+          <polygon points="160,26 196,86 160,148 124,86" fill="#38BDF8" stroke="#FFFFFF" stroke-width="2.5"/>
+          <polygon points="160,38 184,86 160,136 136,86" fill="#E0F2FE"/>
+          <!-- Excalibur Golden Blade -->
+          <polygon points="160,18 166,118 160,132 154,118" fill="url(#gold-${uid})" stroke="#0F172A" stroke-width="1.8"/>
+          <rect x="142" y="114" width="36" height="7" rx="3" fill="url(#gold-${uid})" stroke="#0F172A" stroke-width="1.8"/>
+          <circle cx="160" cy="86" r="10" fill="#2563EB" stroke="#FEF08A" stroke-width="2.5"/>
+          <!-- Sparkles -->
+          <circle cx="62" cy="42" r="2.5" fill="#FEF08A"/>
+          <circle cx="258" cy="48" r="3" fill="#7DD3FC"/>
+          <circle cx="242" cy="128" r="2.5" fill="#FDE047"/>
+        `,
+
+        // 2. Free Fire — Blazing Sunset Island, Tactical Parachute Drop & Booyah Flame Crest
+        ff: `
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#7C2D12"/>
+              <stop offset="50%" stop-color="#EA580C"/>
+              <stop offset="100%" stop-color="#F59E0B"/>
+            </linearGradient>
+            <linearGradient id="flame-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FEF08A"/>
+              <stop offset="60%" stop-color="#FB923C"/>
+              <stop offset="100%" stop-color="#DC2626"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bg-${uid})"/>
+          <!-- Blazing Sun Disc -->
+          <circle cx="160" cy="96" r="64" fill="#FDE047" fill-opacity="0.28"/>
+          <circle cx="160" cy="96" r="44" fill="#FEF08A" fill-opacity="0.45"/>
+          <!-- Bermuda Island Silhouette -->
+          <path d="M0 154 Q75 118 145 142 Q225 114 320 148 L320 180 L0 180 Z" fill="#1E1B18"/>
+          <!-- Tactical Parachute Drop -->
+          <path d="M236 42 C236 24 272 24 272 42 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+          <line x1="238" y1="42" x2="254" y2="58" stroke="#FEF08A" stroke-width="1.5"/>
+          <line x1="270" y1="42" x2="254" y2="58" stroke="#FEF08A" stroke-width="1.5"/>
+          <circle cx="254" cy="61" r="4" fill="#0F172A"/>
+          <!-- Iconic Booyah Flame Emblem -->
+          <path d="M160 28 C184 56 198 76 190 106 C183 128 160 138 140 128 C120 116 124 86 144 68 C144 84 156 86 160 28 Z" fill="url(#flame-${uid})" stroke="#0F172A" stroke-width="2.5"/>
+          <!-- Tactical Crosshair & Sparks -->
+          <circle cx="74" cy="62" r="16" fill="none" stroke="#FEF08A" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="74" y1="40" x2="74" y2="84" stroke="#FEF08A" stroke-opacity="0.55" stroke-width="1.5"/>
+          <line x1="52" y1="62" x2="96" y2="62" stroke="#FEF08A" stroke-opacity="0.55" stroke-width="1.5"/>
+          <rect x="116" y="136" width="88" height="22" rx="6" fill="#0F172A"/>
+          <text x="160" y="151" text-anchor="middle" fill="#FDE047" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5">BOOYAH!</text>
+        `,
+
+        // 3. PUBG Mobile — Spetsnaz Level-3 Helmet, Airdrop Flare Crate & Desert Horizon
+        pubgm: `
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1E293B"/>
+              <stop offset="55%" stop-color="#78350F"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bg-${uid})"/>
+          <!-- Miramar / Erangel Horizon & Flare Smoke -->
+          <path d="M0 135 L65 108 L135 128 L215 100 L320 132 L320 180 L0 180 Z" fill="#0F172A" fill-opacity="0.65"/>
+          <path d="M242 20 Q254 55 246 95" fill="none" stroke="#F43F5E" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8"/>
+          <!-- Level 3 Tactical Helmet Silhouette & Visor -->
+          <path d="M114 94 C114 54 206 54 206 94 L206 130 L114 130 Z" fill="#334155" stroke="#0F172A" stroke-width="3"/>
+          <rect x="124" y="84" width="72" height="28" rx="6" fill="#0F172A" stroke="#FBBF24" stroke-width="2.5"/>
+          <rect x="132" y="92" width="56" height="10" rx="3" fill="#F59E0B"/>
+          <!-- Top Helmet Crest -->
+          <rect x="150" y="54" width="20" height="24" rx="4" fill="#475569" stroke="#0F172A" stroke-width="2"/>
+          <!-- Supply Airdrop Box -->
+          <rect x="46" y="106" width="38" height="32" rx="4" fill="#2563EB" stroke="#0F172A" stroke-width="2.5"/>
+          <rect x="46" y="106" width="38" height="9" fill="#DC2626" stroke="#0F172A" stroke-width="2"/>
+          <line x1="65" y1="106" x2="65" y2="138" stroke="#FDE047" stroke-width="2.5"/>
+          <!-- Winner Banner -->
+          <rect x="108" y="138" width="104" height="20" rx="5" fill="#FBBF24" stroke="#0F172A" stroke-width="2"/>
+          <text x="160" y="152" text-anchor="middle" fill="#0F172A" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="800" letter-spacing="1">WINNER #1/100</text>
+        `,
+
+        // 4. Genshin Impact — Celestia Sky Island, 4-Point Primogem Star & Anemo Wind Rings
+        genshin: `
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#312E81"/>
+              <stop offset="50%" stop-color="#2563EB"/>
+              <stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient>
+            <linearGradient id="primo-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="50%" stop-color="#BAE6FD"/>
+              <stop offset="100%" stop-color="#F472B6"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bg-${uid})"/>
+          <!-- Celestia & Astral Orbit Rings -->
+          <circle cx="160" cy="90" r="68" fill="none" stroke="#FEF08A" stroke-opacity="0.35" stroke-width="1.8"/>
+          <ellipse cx="160" cy="90" rx="118" ry="38" transform="rotate(-14 160 90)" fill="none" stroke="#7DD3FC" stroke-opacity="0.55" stroke-width="2"/>
+          <!-- Floating Teyvat Island Cliffs -->
+          <polygon points="34,132 76,124 62,156 44,148" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.5"/>
+          <polygon points="244,126 288,134 274,158 252,150" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1.5"/>
+          <!-- Iconic 4-Point Primogem Star -->
+          <path d="M160 24 L178 72 L226 90 L178 108 L160 156 L142 108 L94 90 L142 72 Z" fill="url(#primo-${uid})" stroke="#0F172A" stroke-width="2.5"/>
+          <path d="M160 44 L171 79 L206 90 L171 101 L160 136 L149 101 L114 90 L149 79 Z" fill="#FEF08A" fill-opacity="0.7"/>
+          <!-- Seven Element Dots -->
+          <circle cx="88" cy="44" r="5" fill="#34D399" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="234" cy="46" r="5" fill="#FBBF24" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="242" cy="112" r="4.5" fill="#C084FC" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="78" cy="108" r="4.5" fill="#FB7185" stroke="#FFFFFF" stroke-width="1.5"/>
+        `,
+
+        // 5. Honkai: Star Rail — Astral Express Cosmic Train & Glowing Stellar Jade
+        hsr: `
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#090D16"/>
+              <stop offset="50%" stop-color="#311042"/>
+              <stop offset="100%" stop-color="#4338CA"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bg-${uid})"/>
+          <!-- Starry Warp Trail -->
+          <path d="M18 142 Q145 110 304 34" fill="none" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 150 Q145 118 304 44" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="10 6"/>
+          <!-- Cosmic Planet & Ring -->
+          <circle cx="248" cy="118" r="28" fill="#6366F1" stroke="#E0E7FF" stroke-width="2"/>
+          <ellipse cx="248" cy="118" rx="46" ry="11" transform="rotate(-22 248 118)" fill="none" stroke="#FDE047" stroke-width="2.5"/>
+          <!-- Astral Express Locomotive Silhouette -->
+          <g transform="rotate(-17 152 86)">
+            <rect x="86" y="68" width="128" height="32" rx="8" fill="#F8FAFC" stroke="#0F172A" stroke-width="2.5"/>
+            <polygon points="214,68 238,84 214,100" fill="#F59E0B" stroke="#0F172A" stroke-width="2.5"/>
+            <rect x="96" y="75" width="96" height="8" rx="3" fill="#1E1B4B"/>
+            <line x1="86" y1="90" x2="224" y2="90" stroke="#D97706" stroke-width="3"/>
+          </g>
+          <!-- Glowing Stellar Jade Gem -->
+          <polygon points="68,34 86,52 68,70 50,52" fill="#F472B6" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="122" cy="30" r="2.5" fill="#FEF08A"/>
+          <circle cx="278" cy="70" r="2.5" fill="#FFFFFF"/>
+        `,
+
+        // 6. Valorant — Radianite Spike Core, Sharp Crimson/Cyan Tactical Geometry
+        valorant: `
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0F172A"/>
+              <stop offset="60%" stop-color="#881337"/>
+              <stop offset="100%" stop-color="#E11D48"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bg-${uid})"/>
+          <!-- Tactical Grid Lines -->
+          <line x1="0" y1="45" x2="320" y2="45" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+          <line x1="0" y1="135" x2="320" y2="135" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1"/>
+          <polygon points="220,0 320,0 320,180 165,180" fill="#FB7185" fill-opacity="0.14"/>
+          <!-- Iconic V-Wing Emblem -->
+          <path d="M92 44 L148 114 L124 136 L92 96 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+          <path d="M228 44 L166 136 L138 136 L202 44 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+          <!-- Glowing Radianite Core Orb -->
+          <circle cx="160" cy="86" r="22" fill="#0F172A" stroke="#2DD4BF" stroke-width="3"/>
+          <polygon points="160,72 172,86 160,100 148,86" fill="#2DD4BF"/>
+          <!-- HUD Corner Brackets -->
+          <path d="M24 34 L24 20 L42 20" fill="none" stroke="#2DD4BF" stroke-width="2.5"/>
+          <path d="M296 146 L296 160 L278 160" fill="none" stroke="#2DD4BF" stroke-width="2.5"/>
+          <text x="160" y="160" text-anchor="middle" fill="#FECDD3" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="800" letter-spacing="3">PROTOCOL // VP</text>
+        `,
+
+        // 7. Roblox — Vibrant 3D Isometric Metaverse Blocks & Golden Hexagonal Robux Coin
+        roblox: `
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0284C7"/>
+              <stop offset="55%" stop-color="#10B981"/>
+              <stop offset="100%" stop-color="#34D399"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bg-${uid})"/>
+          <!-- Floating Metaverse Clouds & Blocks -->
+          <rect x="28" y="34" width="44" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.85"/>
+          <rect x="242" y="28" width="50" height="18" rx="9" fill="#FFFFFF" fill-opacity="0.85"/>
+          <!-- Green Voxel Island Platform -->
+          <polygon points="160,114 246,138 160,164 74,138" fill="#4ADE80" stroke="#0F172A" stroke-width="2.5"/>
+          <polygon points="74,138 160,164 160,178 74,152" fill="#B45309" stroke="#0F172A" stroke-width="2.5"/>
+          <polygon points="246,138 160,164 160,178 246,152" fill="#92400E" stroke="#0F172A" stroke-width="2.5"/>
+          <!-- Iconic Tilted Red/White Roblox Square Logo -->
+          <g transform="rotate(14 134 84)">
+            <rect x="104" y="54" width="60" height="60" rx="8" fill="#EF4444" stroke="#0F172A" stroke-width="3"/>
+            <rect x="125" y="75" width="18" height="18" rx="2" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5"/>
+          </g>
+          <!-- Golden Hexagonal Robux Coin -->
+          <polygon points="208,52 234,67 234,97 208,112 182,97 182,67" fill="#FBBF24" stroke="#0F172A" stroke-width="3"/>
+          <polygon points="208,64 223,73 223,91 208,100 193,91 193,73" fill="#FEF08A" stroke="#0F172A" stroke-width="2"/>
+          <rect x="203" y="77" width="10" height="10" fill="#0F172A"/>
+        `,
+
+        // 8. Honor of Kings — Imperial Crimson & Gold Dragon Temple with Jade Orb
+        hok: `
+          <defs>
+            <linearGradient id="bg-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#450A0A"/>
+              <stop offset="50%" stop-color="#991B1B"/>
+              <stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="180" fill="url(#bg-${uid})"/>
+          <!-- Imperial Golden Sun Halo -->
+          <circle cx="160" cy="88" r="56" fill="#F59E0B" fill-opacity="0.25" stroke="#FDE047" stroke-width="2"/>
+          <circle cx="160" cy="88" r="40" fill="none" stroke="#FDE047" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <!-- Pagoda Temple Roof Silhouette -->
+          <path d="M74 134 Q160 112 246 134 L228 144 Q160 128 92 144 Z" fill="#0F172A" stroke="#FBBF24" stroke-width="2"/>
+          <rect x="108" y="144" width="104" height="36" fill="#1E1B18"/>
+          <!-- Golden Royal Crest & Jade Token -->
+          <polygon points="160,32 194,88 160,126 126,88" fill="#FBBF24" stroke="#0F172A" stroke-width="2.5"/>
+          <circle cx="160" cy="86" r="18" fill="#10B981" stroke="#FEF08A" stroke-width="3"/>
+          <path d="M153 78 L153 94 M167 78 L167 94 M153 86 L167 86" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+          <!-- Golden Clouds -->
+          <path d="M36 62 Q52 50 68 62 Q82 54 92 66" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M228 66 Q244 54 260 66 Q274 58 284 70" fill="none" stroke="#FDE047" stroke-width="2.5" stroke-linecap="round"/>
+        `,
+      };
+
+      return `
+        <div class="relative w-full ${heightClass} overflow-hidden bg-slate-900 select-none">
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" class="w-full h-full block group-hover:scale-105 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" aria-label="${game.name}">
+            ${scenes[game.id] || scenes.mlbb}
+          </svg>
+        </div>
+      `;
     }
 
     function getGameArtworkSVG(game, sizeClass = 'w-14 h-14') {
@@ -1300,31 +1212,41 @@
             <button
               type="button"
               onclick="openGameCheckout('${game.id}')"
-              class="bento-card bento-card-hover rounded-3xl overflow-hidden text-left flex flex-col justify-between group cursor-pointer bg-gradient-to-br ${game.cardBg}"
+              class="bento-card bento-card-hover rounded-3xl overflow-hidden text-left flex flex-col justify-between group cursor-pointer bg-white"
             >
-              <!-- Card Top Header -->
-              <div class="p-4 sm:p-5 pb-3">
-                <div class="flex items-start justify-between gap-2 mb-4">
-                  ${getGameArtworkSVG(game, 'w-13 h-13 sm:w-14 sm:h-14')}
-                  <span class="px-2.5 py-1 rounded-full ${game.badgeColor} border-2 border-ink text-[10px] font-extrabold tracking-wide shadow-[2px_2px_0px_#0F172A]">
-                    ${game.badge}
-                  </span>
-                </div>
+              <!-- Full-Bleed Custom Game Cover Artwork -->
+              <div class="relative border-b-2 border-ink">
+                ${getGameCoverArtSVG(game, 'h-32 sm:h-36')}
 
-                <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
-                  ${game.publisher}
+                <!-- Floating Promo / Status Badge -->
+                <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full ${game.badgeColor} border-2 border-ink text-[10px] font-extrabold tracking-wide shadow-[2px_2px_0px_#0F172A]">
+                  ${game.badge}
                 </span>
-                <h3 class="font-display font-extrabold text-sm sm:text-base text-ink group-hover:text-mint transition line-clamp-1 mt-0.5">
-                  ${game.name}
-                </h3>
-                <p class="text-[11px] text-slate-600 font-semibold mt-1">
+
+                <!-- Overlapping Mini Emblem Badge -->
+                <div class="absolute -bottom-5 left-3.5">
+                  ${getGameArtworkSVG(game, 'w-11 h-11')}
+                </div>
+              </div>
+
+              <!-- Game Title & Starting Price -->
+              <div class="pt-7 px-4 sm:px-5 pb-3.5 flex-1 flex flex-col justify-between bg-gradient-to-br ${game.cardBg}">
+                <div>
+                  <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                    ${game.publisher}
+                  </span>
+                  <h3 class="font-display font-extrabold text-sm sm:text-base text-ink group-hover:text-mint transition line-clamp-1 mt-0.5">
+                    ${game.name}
+                  </h3>
+                </div>
+                <p class="text-[11px] text-slate-600 font-semibold mt-1.5">
                   Mulai <span class="text-cobalt font-extrabold">${formatIDR(startingPrice)}</span>
                 </p>
               </div>
 
               <!-- Card Bottom Action Bar -->
-              <div class="px-4 sm:px-5 py-3 bg-white border-t-2 border-ink flex items-center justify-between">
-                <span class="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-700">
+              <div class="px-4 sm:px-5 py-2.5 bg-white border-t-2 border-ink flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-700">
                   <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                   INSTAN
                 </span>
@@ -1393,13 +1315,25 @@
 
     function renderSelectedGameBanner(game) {
       const banner = document.getElementById('selected-game-banner');
-      banner.className = `bento-card rounded-3xl p-5 sm:p-7 mb-6 relative overflow-hidden bg-gradient-to-r ${game.cardBg}`;
+      banner.className = `bento-card rounded-3xl overflow-hidden mb-6 relative bg-gradient-to-r ${game.cardBg}`;
       banner.innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
-          <div class="flex items-center gap-4">
+        <!-- Top Illustrated Cover Strip -->
+        <div class="relative border-b-2 border-ink">
+          ${getGameCoverArtSVG(game, 'h-28 sm:h-36')}
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-900/20 to-transparent"></div>
+          <div class="absolute top-3 right-3 flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full ${game.badgeColor} border-2 border-ink text-[11px] font-extrabold shadow-[2px_2px_0px_#0F172A]">
+              ${game.badge}
+            </span>
+          </div>
+        </div>
+
+        <!-- Bottom Game Identity & Guarantees -->
+        <div class="p-5 sm:p-6 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+          <div class="flex items-center gap-4 -mt-10 sm:-mt-12">
             ${getGameArtworkSVG(game, 'w-16 h-16 sm:w-20 sm:h-20')}
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <div class="pt-6 sm:pt-8">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
                 <span class="px-2.5 py-0.5 rounded-full bg-white border-2 border-ink text-[11px] font-extrabold text-ink">${game.publisher}</span>
                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-300 border-2 border-ink text-[11px] font-extrabold text-ink">⚡ Otomatis 1–3 Detik</span>
               </div>
